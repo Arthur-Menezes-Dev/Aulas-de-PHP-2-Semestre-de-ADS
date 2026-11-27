@@ -988,6 +988,130 @@ Quando o PHP roda no navegador (Apache/XAMPP), ele disponibiliza arrays globais 
 
 ---
 
+## Aula de 27/11/2026
+
+Metodos Get e Post do Mvc 
+
+a barra de endereço cresce ao clicarmos em mais conteudo. 
+
+já o Post
+
+Get voce acessa oque está na pagina. 
+
+Na pagina indewx escrevemos:
+
+   if(isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar'){
+        $controler->mostrarPaginaCadastro();
+    }else{
+        $controler->listarProdutos();
+    }
+
+Esse Get deixa a letra maiúscula. 
+
+http://localhost/arthur/index.php?acao=paginacadastrar é a chave e valor 
+
+if isset get. o isset procura na url se tem uma chave chamada acao e tb veja se na chave acao é identico ao paginacadastrar
+se sim, fala pro controlador executar esse metodo se não só mostra os produtos. 
+
+// ROTA o index sempre vai mostrar pro controlador oque ele tem pra fazer
+
+slides 33 e 38
+
+no produto controler 
+
+<?php
+
+require_once "model/Produto.php";
+
+use \model\Produto;
+
+class ProdutoControler{
+
+    public function listarProdutos(){
+
+        $produto = new Produto(null,null,null);
+        $produtos = $produto->buscarTodosProdutos();
+
+        include "view/listadeprodutos.php";
+
+    }
+
+    public function mostraPaginaCadastro(){
+        include __DIR__ . "//../view/cadastroproduto.php";
+    }
+
+}
+
+o __DIR__ entendee o diretorio do php que mostra onde eu estou. 
+os /../ mostra a pasta que estou e pra voltar pra uma anterior
+
+no view criamos um novo arquivo cadastroproduto.php 
+
+Sempre tenha o mvc em mente
+
+no cadastroproduto.php 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+</head>
+<body>
+    
+    <h1>Cadastro de Produto</h1>
+
+    <form action="index.php">
+        Codigo: <input type="text" name="txtcodigo"><br><br>
+        Produto: <input type="text" name="txtproduto"><br><br>
+        Preço Unitario: <input type="text" name="txtprecpunitario"><br><br>
+        <input type="hidden" name="acao" value="cadastrar">
+        <input type="submit" value="cadastrar Produto">
+</form>
+
+</body>
+</html>
+
+Para evitar que a info apareça na barra de pesquisa, trocamos o get do http pelo post. pois o get deixa a info exposta. Ele envia e posta as informações sem expor na url. 
+
+no cadastroproduto.php 
+
+method="post"
+
+por padrão o metodo ja vem como get 
+
+<form action="index.php" method="post">
+        Codigo: <input type="text" name="txtcodigo"><br><br>
+        Produto: <input type="text" name="txtproduto"><br><br>
+        Preço Unitario: <input type="text" name="txtprecpunitario"><br><br>
+        <input type="hidden" name="acao" value="cadastrar">
+        <input type="submit" value="cadastrar Produto">
+</form>
+
+em telas de login e senha sempre coloque o post
+
+para saber se o post foi vc pod clicarr em qualquer ponto da pagina e ver o codigo fonte. 
+
+o input hidden mostra que o usuario não precisará ver esse contedo. esse hidden ta chamando a acao e o cadastrar. 
+
+o submit sempre envia pra quem tá no action do form. e no index dissemos se for o cadastrar e o post vc faz isso. 
+
+no index agora é 
+
+ if(isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar'){
+        $controler->mostrarPaginaCadastro();
+    }else if(isset($_POST['acao']) && $_POST['acao'] === 'cadastrar'){
+        $controler->cadastrar();
+    }else{
+        $controler->listarProdutos();
+    }
+
+Slid 37
+
+no produto controler 
+
+
 ## 10. Design Patterns (Padrões de Projeto)
 
 > 📚 **Estudo Recomendado:** Padrões de Projeto (*Gang of Four* — GoF) aplicados à Orientação a Objetos.  
