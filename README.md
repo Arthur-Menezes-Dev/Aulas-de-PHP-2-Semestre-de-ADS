@@ -15,7 +15,8 @@ Resumo prático, anotações e códigos testados em aula durante a disciplina de
 6. [Arquitetura MVC — Aula 06/11/2026](#6-arquitetura-mvc--aula-06112026)
 7. [Diagrama de Sequência — Aula 11/11/2026](#7-diagrama-de-sequência--aula-11112026)
 8. [Conectando PHP ao Banco de Dados (PDO + MVC) — Aula 13/11/2026](#8-conectando-php-ao-banco-de-dados-pdo--mvc--aula-13112026)
-9. [Design Patterns (Padrões de Projeto)](#9-design-patterns-padrões-de-projeto)
+9. [Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP](#9-guia-de-referência-rápida-comandos-essenciais-e-recursos-da-linguagem-php)
+10. [Design Patterns (Padrões de Projeto)](#10-design-patterns-padrões-de-projeto)
 
 ---
 
@@ -900,7 +901,94 @@ $controller = new ProdutoController();$controller->listarProdutos();
 
 ---
 
-## 9. Design Patterns (Padrões de Projeto)
+## 9. Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP
+
+Esta seção reúne funções nativas, recursos de entrada/saída no terminal e conceitos indispensáveis para o dia a dia com PHP.
+
+### Entrada e Saída no Terminal (CLI)
+Quando executamos scripts PHP diretamente pelo terminal (`php arquivo.php`), utilizamos fluxos padrão de entrada/saída:
+
+* **`STDIN` + `fgets()`:** Lê uma linha digitada pelo usuário no terminal (inclui a quebra de linha `\n`, por isso costuma-se usar `trim()` para limpar espaços extras).
+* **`readline()`:** Lê uma linha do terminal de forma mais limpa e já permite exibir uma mensagem de prompt diretamente na função (não precisa de `echo` antes).
+* **`STDOUT` / `echo` / `print`:** Exibem informações na saída padrão (tela/terminal).
+* **`PHP_EOL`:** Constante que insere a quebra de linha correta de acordo com o sistema operacional (`\n` no Linux/Mac, `\r\n` no Windows).
+
+```php
+<?php
+// 1. Usando fgets(STDIN) com trim() para remover o "Enter" (\n)
+echo "Digite seu nome: ";
+$nome = trim(fgets(STDIN));
+
+// 2. Usando readline() (mais direto, já exibe a pergunta)
+$idade = (int) readline("Digite sua idade: ");
+
+echo "Olá, $nome! Você tem $idade anos." . PHP_EOL;
+?>
+```
+
+### Funções de Inspeção e Debug (Muito usadas para testar variáveis)
+* **`var_dump($var)`:** Exibe o tipo de dado, o tamanho e o valor completo da variável ou array.
+* **`print_r($var)`:** Exibe o conteúdo de arrays e objetos de forma mais legível para humanos.
+* **`isset($var)`:** Verifica se a variável existe e **não** é `null`.
+* **`empty($var)`:** Verifica se a variável está vazia (`""`, `0`, `null`, `false` ou `[]`).
+* **`die()` ou `exit()`:** Interrompe imediatamente a execução do script.
+
+```php
+<?php
+$dados = ["curso" => "ADS", "semestre" => 2];
+
+var_dump($dados); // Mostra tipos (string, int) e tamanhos
+print_r($dados);  // Mostra apenas chaves e valores
+
+if (isset($dados["curso"]) && !empty($dados["curso"])) {
+    echo "Curso válido: " . $dados["curso"] . PHP_EOL;
+}
+?>
+```
+
+### Manipulação de Strings (Textos)
+| Função | O que faz | Exemplo | Resultado |
+| :--- | :--- | :--- | :--- |
+| `strlen($str)` | Conta o número de bytes/caracteres | `strlen("PHP")` | `3` |
+| `trim($str)` | Remove espaços no início e no fim | `trim("  oi  ")` | `"oi"` |
+| `strtoupper($str)` | Converte para MAIÚSCULAS | `strtoupper("ads")` | `"ADS"` |
+| `strtolower($str)` | Converte para minúsculas | `strtolower("PHP")` | `"php"` |
+| `str_replace($a, $b, $str)` | Substitui trechos de texto | `str_replace("a", "@", "casa")` | `"c@s@"` |
+| `explode($sep, $str)` | Quebra uma string em um Array | `explode(",", "a,b,c")` | `["a", "b", "c"]` |
+| `implode($sep, $arr)` | Junta um Array em uma string | `implode("-", ["a", "b"])` | `"a-b"` |
+
+### Manipulação de Arrays (Listas)
+| Função | O que faz | Exemplo |
+| :--- | :--- | :--- |
+| `count($arr)` | Retorna a quantidade de itens do array | `count([10, 20, 30])` → `3` |
+| `array_push($arr, $val)` | Adiciona um item no final do array | `array_push($lista, "Uva")` |
+| `array_pop($arr)` | Remove e retorna o último item | `array_pop($lista)` |
+| `in_array($val, $arr)` | Verifica se um valor existe no array | `in_array("Arroz", $produtos)` |
+| `array_key_exists($k, $arr)` | Verifica se uma chave existe no array | `array_key_exists("nome", $user)` |
+| `sort($arr)` / `rsort($arr)` | Ordena valores (crescente / decrescente) | `sort($numeros)` |
+
+### Superglobais Web (Formulários, URLs e Sessões)
+Quando o PHP roda no navegador (Apache/XAMPP), ele disponibiliza arrays globais automáticos para capturar dados do usuário:
+* **`$_GET`:** Captura parâmetros enviados pela URL (ex.: `index.php?acao=listar` → `$_GET['acao']`).
+* **`$_POST`:** Captura dados enviados de forma oculta por formulários HTML (`method="POST"`).
+* **`$_SESSION`:** Armazena dados do usuário entre várias páginas (ex.: login/carrinho de compras, exige `session_start()` no topo).
+
+### Boas Práticas Modernas no PHP
+1. **Comparação Estrita (`===`):** Prefira `===` (compara valor **e** tipo) em vez de `==` (compara apenas valor, onde `"0" == false` é verdadeiro).
+2. **Prepared Statements no PDO:** Ao inserir ou buscar dados enviados pelo usuário no banco, use `prepare()` e `execute()` para evitar ataques de **SQL Injection**:
+   ```php
+   $stmt =$pdo->prepare("SELECT * FROM Produtotb WHERE codigo = :cod");
+   $stmt->execute([':cod' =>$id]);
+   $produto =$stmt->fetch(PDO::FETCH_ASSOC);
+   ```
+3. **Operador Null Coalescing (`??`):** Define um valor padrão caso uma variável ou chave de array não exista:
+   ```php
+   $acao =$_GET['acao'] ?? 'listar'; // Se não vier 'acao' na URL, assume 'listar'
+   ```
+
+---
+
+## 10. Design Patterns (Padrões de Projeto)
 
 > 📚 **Estudo Recomendado:** Padrões de Projeto (*Gang of Four* — GoF) aplicados à Orientação a Objetos.  
 > 🔗 [Design Patterns: Introdução aos Padrões de Projeto — Alura](https://www.alura.com.br/artigos/design-patterns-introducao-padroes-projeto?srsltid=AU7gw4VD1Ery-D8wzwKZXlQWfwJ2qdacfoT_Dl4-J0jzgbf32MIhl0J9)
