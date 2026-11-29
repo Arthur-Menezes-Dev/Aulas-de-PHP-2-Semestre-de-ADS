@@ -15,8 +15,9 @@ Resumo prático, anotações e códigos testados em aula durante a disciplina de
 6. [Arquitetura MVC — Aula 06/11/2026](#6-arquitetura-mvc--aula-06112026)
 7. [Diagrama de Sequência — Aula 11/11/2026](#7-diagrama-de-sequência--aula-11112026)
 8. [Conectando PHP ao Banco de Dados (PDO + MVC) — Aula 13/11/2026](#8-conectando-php-ao-banco-de-dados-pdo--mvc--aula-13112026)
-9. [Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP](#9-guia-de-referência-rápida-comandos-essenciais-e-recursos-da-linguagem-php)
-10. [Design Patterns (Padrões de Projeto)](#10-design-patterns-padrões-de-projeto)
+9. [Rotas MVC, Formulários e Métodos GET vs. POST — Aula 27/11/2026](#9-rotas-mvc-formulários-e-métodos-get-vs-post--aula-27112026)
+10. [Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP](#10-guia-de-referência-rápida-comandos-essenciais-e-recursos-da-linguagem-php)
+11. [Design Patterns (Padrões de Projeto)](#11-design-patterns-padrões-de-projeto)
 
 ---
 
@@ -661,7 +662,8 @@ projeto/
 <?php 
 require_once "controller/ProdutoController.php";
 
-$controller = new ProdutoController();$controller->listarProdutos();
+$controller = new ProdutoController();
+$controller->listarProdutos();
 ?>
 ```
 
@@ -675,10 +677,10 @@ class Produto {
     private $produto;
     private $precoUnitario;
 
-    public function __construct($codigo, $produto,$precoUnitario) {
-        $this->codigo =$codigo;
-        $this->produto =$produto;
-        $this->precoUnitario =$precoUnitario;
+    public function __construct($codigo, $produto, $precoUnitario) {
+        $this->codigo = $codigo;
+        $this->produto = $produto;
+        $this->precoUnitario = $precoUnitario;
     }
 
     public function getCodigo() { return $this->codigo; }
@@ -730,7 +732,7 @@ class ProdutoController {
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($produtos as$produto): ?>
+            <?php foreach ($produtos as $produto): ?>
             <tr>
                 <td><?php echo $produto->getCodigo(); ?></td>
                 <td><?php echo $produto->getProduto(); ?></td>
@@ -809,10 +811,10 @@ class Produto {
     private $produto;
     private $precoUnitario;
 
-    public function __construct($codigo, $produto,$precoUnitario) {
-        $this->codigo =$codigo;
-        $this->produto =$produto;
-        $this->precoUnitario =$precoUnitario;
+    public function __construct($codigo, $produto, $precoUnitario) {
+        $this->codigo = $codigo;
+        $this->produto = $produto;
+        $this->precoUnitario = $precoUnitario;
     }
 
     public function getCodigo() { return $this->codigo; }
@@ -824,7 +826,7 @@ class Produto {
         $pdo = new PDO('mysql:host=localhost;dbname=produtodb', 'root', 'uninove');
 
         // Executa a consulta e retorna um array associativo para o Controller
-        $statement =$pdo->query('SELECT * FROM Produtotb');
+        $statement = $pdo->query('SELECT * FROM Produtotb');
         return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 }
@@ -843,7 +845,7 @@ use \model\Produto;
 class ProdutoController {
     public function listarProdutos() {
         $produto = new Produto(null, null, null);
-        $produtos =$produto->buscarTodosProdutos();
+        $produtos = $produto->buscarTodosProdutos();
 
         include "view/listadeprodutos.php";
     }
@@ -856,7 +858,8 @@ class ProdutoController {
 <?php 
 require_once "controller/ProdutoController.php";
 
-$controller = new ProdutoController();$controller->listarProdutos();
+$controller = new ProdutoController();
+$controller->listarProdutos();
 ?>
 ```
 
@@ -884,7 +887,7 @@ $controller = new ProdutoController();$controller->listarProdutos();
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($produtos as$produto): ?>
+            <?php foreach ($produtos as $produto): ?>
             <tr>
                 <td><?php echo $produto['codigo']; ?></td>
                 <td><?php echo $produto['produto']; ?></td>
@@ -901,7 +904,131 @@ $controller = new ProdutoController();$controller->listarProdutos();
 
 ---
 
-## 9. Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP
+## 9. Rotas MVC, Formulários e Métodos `GET` vs. `POST` — Aula 27/11/2026
+
+### Diferença entre `GET` e `POST`
+* **`GET` (Padrão do `<form>`):** Envia os dados pela própria barra de endereço (URL) no formato `chave=valor` (ex.: `index.php?acao=paginacadastrar`). Ideal para navegar entre páginas ou fazer buscas, mas **expõe** os dados na URL.
+* **`POST`:** Envia os dados no corpo da requisição HTTP, sem exibi-los na barra de endereço. Obrigatório em formulários de cadastro, login e senhas.
+* **`<input type="hidden">`:** Campo oculto que não aparece visualmente para o usuário, mas envia um parâmetro de controle junto com o formulário (ex.: `name="acao" value="cadastrar"`).
+
+### Estrutura Atualizada do Projeto
+```text
+projeto/
+├── index.php
+├── controller/
+│   └── ProdutoController.php
+├── model/
+│   └── Produto.php
+└── view/
+    ├── listadeprodutos.php
+    └── cadastroproduto.php
+```
+
+### 1. Roteamento no `index.php`
+> O `index.php` funciona como **Rota** da aplicação: ele verifica o que chegou na requisição (`$_GET` ou `$_POST`) e direciona qual método o `Controller` deve executar.
+> * `isset($_GET['acao'])`: Verifica se existe a chave `acao` na URL.
+> * `=== 'paginacadastrar'`: Comparação estrita (verifica valor e tipo idênticos).
+
+```php
+<?php 
+require_once "controller/ProdutoController.php";
+
+$controller = new ProdutoController();
+
+if (isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar') {$controller->mostrarPaginaCadastro();
+} else if (isset($_POST['acao']) && $_POST['acao'] === 'cadastrar') {$controller->cadastrar();
+} else {
+    $controller->listarProdutos();
+}
+?>
+```
+
+### 2. Camada Controller (`controller/ProdutoController.php`)
+> * **`__DIR__`:** Constante mágica do PHP que retorna o caminho absoluto da pasta atual onde o arquivo está salvo.
+> * **`/../`:** Volta um nível de diretório (sai de `controller/` para acessar `view/`).
+
+```php
+<?php
+require_once "model/Produto.php";
+
+use \model\Produto;
+
+class ProdutoController {
+
+    public function listarProdutos() {
+        $produto = new Produto(null, null, null);
+        $produtos =$produto->buscarTodosProdutos();
+
+        include "view/listadeprodutos.php";
+    }
+
+    public function mostrarPaginaCadastro() {
+        include __DIR__ . "/../view/cadastroproduto.php";
+    }
+
+    public function cadastrar() {
+        // Captura os dados enviados via POST pelo formulário e envia para o Model
+        $codigo =$_POST['txtcodigo'] ?? null;
+        $nome =$_POST['txtproduto'] ?? '';
+        $preco =$_POST['txtprecounitario'] ?? 0;
+
+        // Lógica de inserção no Model e redirecionamento para a listagem
+    }
+}
+?>
+```
+
+### 3. Camada View (`view/cadastroproduto.php`)
+
+**Versão inicial (usando `GET` por padrão — expõe os dados na URL):**
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+</head>
+<body>
+    <h1>Cadastro de Produto</h1>
+
+    <form action="index.php">
+        Código: <input type="text" name="txtcodigo"><br><br>
+        Produto: <input type="text" name="txtproduto"><br><br>
+        Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
+        <input type="hidden" name="acao" value="cadastrar">
+        <input type="submit" value="Cadastrar Produto">
+    </form>
+</body>
+</html>
+```
+
+**Versão segura com `method="post"` (oculta os dados da URL):**
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto</title>
+</head>
+<body>
+    <h1>Cadastro de Produto</h1>
+
+    <form action="index.php" method="post">
+        Código: <input type="text" name="txtcodigo"><br><br>
+        Produto: <input type="text" name="txtproduto"><br><br>
+        Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
+        <input type="hidden" name="acao" value="cadastrar">
+        <input type="submit" value="Cadastrar Produto">
+    </form>
+</body>
+</html>
+```
+
+---
+
+## 10. Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP
 
 Esta seção reúne funções nativas, recursos de entrada/saída no terminal e conceitos indispensáveis para o dia a dia com PHP.
 
@@ -988,131 +1115,7 @@ Quando o PHP roda no navegador (Apache/XAMPP), ele disponibiliza arrays globais 
 
 ---
 
-## Aula de 27/11/2026
-
-Metodos Get e Post do Mvc 
-
-a barra de endereço cresce ao clicarmos em mais conteudo. 
-
-já o Post
-
-Get voce acessa oque está na pagina. 
-
-Na pagina indewx escrevemos:
-
-   if(isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar'){
-        $controler->mostrarPaginaCadastro();
-    }else{
-        $controler->listarProdutos();
-    }
-
-Esse Get deixa a letra maiúscula. 
-
-http://localhost/arthur/index.php?acao=paginacadastrar é a chave e valor 
-
-if isset get. o isset procura na url se tem uma chave chamada acao e tb veja se na chave acao é identico ao paginacadastrar
-se sim, fala pro controlador executar esse metodo se não só mostra os produtos. 
-
-// ROTA o index sempre vai mostrar pro controlador oque ele tem pra fazer
-
-slides 33 e 38
-
-no produto controler 
-
-<?php
-
-require_once "model/Produto.php";
-
-use \model\Produto;
-
-class ProdutoControler{
-
-    public function listarProdutos(){
-
-        $produto = new Produto(null,null,null);
-        $produtos = $produto->buscarTodosProdutos();
-
-        include "view/listadeprodutos.php";
-
-    }
-
-    public function mostraPaginaCadastro(){
-        include __DIR__ . "//../view/cadastroproduto.php";
-    }
-
-}
-
-o __DIR__ entendee o diretorio do php que mostra onde eu estou. 
-os /../ mostra a pasta que estou e pra voltar pra uma anterior
-
-no view criamos um novo arquivo cadastroproduto.php 
-
-Sempre tenha o mvc em mente
-
-no cadastroproduto.php 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Produto</title>
-</head>
-<body>
-    
-    <h1>Cadastro de Produto</h1>
-
-    <form action="index.php">
-        Codigo: <input type="text" name="txtcodigo"><br><br>
-        Produto: <input type="text" name="txtproduto"><br><br>
-        Preço Unitario: <input type="text" name="txtprecpunitario"><br><br>
-        <input type="hidden" name="acao" value="cadastrar">
-        <input type="submit" value="cadastrar Produto">
-</form>
-
-</body>
-</html>
-
-Para evitar que a info apareça na barra de pesquisa, trocamos o get do http pelo post. pois o get deixa a info exposta. Ele envia e posta as informações sem expor na url. 
-
-no cadastroproduto.php 
-
-method="post"
-
-por padrão o metodo ja vem como get 
-
-<form action="index.php" method="post">
-        Codigo: <input type="text" name="txtcodigo"><br><br>
-        Produto: <input type="text" name="txtproduto"><br><br>
-        Preço Unitario: <input type="text" name="txtprecpunitario"><br><br>
-        <input type="hidden" name="acao" value="cadastrar">
-        <input type="submit" value="cadastrar Produto">
-</form>
-
-em telas de login e senha sempre coloque o post
-
-para saber se o post foi vc pod clicarr em qualquer ponto da pagina e ver o codigo fonte. 
-
-o input hidden mostra que o usuario não precisará ver esse contedo. esse hidden ta chamando a acao e o cadastrar. 
-
-o submit sempre envia pra quem tá no action do form. e no index dissemos se for o cadastrar e o post vc faz isso. 
-
-no index agora é 
-
- if(isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar'){
-        $controler->mostrarPaginaCadastro();
-    }else if(isset($_POST['acao']) && $_POST['acao'] === 'cadastrar'){
-        $controler->cadastrar();
-    }else{
-        $controler->listarProdutos();
-    }
-
-Slid 37
-
-no produto controler 
-
-
-## 10. Design Patterns (Padrões de Projeto)
+## 11. Design Patterns (Padrões de Projeto)
 
 > 📚 **Estudo Recomendado:** Padrões de Projeto (*Gang of Four* — GoF) aplicados à Orientação a Objetos.  
 > 🔗 [Design Patterns: Introdução aos Padrões de Projeto — Alura](https://www.alura.com.br/artigos/design-patterns-introducao-padroes-projeto?srsltid=AU7gw4VD1Ery-D8wzwKZXlQWfwJ2qdacfoT_Dl4-J0jzgbf32MIhl0J9)
