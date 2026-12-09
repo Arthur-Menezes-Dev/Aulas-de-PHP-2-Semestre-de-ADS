@@ -1049,9 +1049,26 @@ A arquitetura **MVC** divide a aplicação em três camadas de responsabilidade 
 
 ### Fluxo MVC (Diagrama de Sequência)
 
-    [Usuario] ---> [index.php] ---> [ProdutoController] ---> [Produto (Model)] ---> [MySQL]
-                                                                                          |
-    [Usuario] <--- [listadeprodutos.php (View)] <--- [ProdutoController] <--- ($produtos) -
+> **Nota para o GitHub:** Certifique-se de que o arquivo `DiagramaDeSequencia.png` esteja na mesma pasta raiz deste `README.md`.
+
+![Diagrama de Sequência](DiagramaDeSequencia.png)
+
+    sequenceDiagram
+        actor Usuario
+        participant Index as index.php
+        participant Controller as ProdutoController
+        participant Model as Produto (Model)
+        participant DB as Banco de Dados (MySQL)
+        participant View as listadeprodutos.php (View)
+
+        Usuario->>Index: Acessa a página
+        Index->>Controller: listarProdutos()
+        Controller->>Model: buscarTodosProdutos()
+        Model->>DB: SELECT * FROM Produtotb
+        DB-->>Model: Retorna registros
+        Model-->>Controller: Array associativo ($produtos)
+        Controller->>View: include view com $produtos
+        View-->>Usuario: Renderiza tabela HTML
 
 ---
 
@@ -1129,7 +1146,7 @@ A arquitetura **MVC** divide a aplicação em três camadas de responsabilidade 
                     <th>Código</th>
                     <th>Produto</th>
                     <th>Preço Unitário</th>
-                    <th colspan="2">Ação</th>
+                    <th colspan="2">Ação</th> <!-- Mescla 2 colunas sob o título "Ação" -->
                 </tr>
             </thead>
             <tbody>
@@ -1197,12 +1214,36 @@ A arquitetura **MVC** divide a aplicação em três camadas de responsabilidade 
             $nome = $_POST['txtproduto'] ?? '';
             $preco = $_POST['txtprecounitario'] ?? 0;
 
-            // Lógica de inserção no Model e redirecionamento
+            // Lógica de inserção no Model e redirecionamento para a listagem
         }
     }
     ?>
 
-### 3. Camada View (`view/cadastroproduto.php` com `method="post"`)
+### 3. Camada View (`view/cadastroproduto.php`)
+
+**Versão inicial (usando `GET` por padrão — expõe os dados na URL):**
+
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cadastro de Produto</title>
+    </head>
+    <body>
+        <h1>Cadastro de Produto</h1>
+
+        <form action="index.php">
+            Código: <input type="text" name="txtcodigo"><br><br>
+            Produto: <input type="text" name="txtproduto"><br><br>
+            Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
+            <input type="hidden" name="acao" value="cadastrar">
+            <input type="submit" value="Cadastrar Produto">
+        </form>
+    </body>
+    </html>
+
+**Versão segura com `method="post"` (oculta os dados da URL):**
 
     <!DOCTYPE html>
     <html lang="pt-br">
@@ -1245,6 +1286,10 @@ A arquitetura **MVC** divide a aplicação em três camadas de responsabilidade 
     ?>
 
 ### Design Patterns (Padrões de Projeto)
+
+> 📚 **Estudo Recomendado:** Padrões de Projeto (*Gang of Four* — GoF) aplicados à Orientação a Objetos.  
+> 🔗 [Design Patterns: Introdução aos Padrões de Projeto — Alura](https://www.alura.com.br/artigos/design-patterns-introducao-padroes-projeto?srsltid=AU7gw4VD1Ery-D8wzwKZXlQWfwJ2qdacfoT_Dl4-J0jzgbf32MIhl0J9)
+
 Soluções reutilizáveis e consagradas para problemas recorrentes na engenharia de software orientada a objetos:
 - **MVC (*Model-View-Controller*):** Separa a aplicação em camadas de dados (Model), interface (View) e controle de fluxo (Controller).
 - **Singleton:** Garante que uma classe tenha **apenas uma única instância** em toda a execução da aplicação (muito usado para conexões únicas com o banco de dados `PDO`, evitando abrir múltiplas conexões desnecessárias).
