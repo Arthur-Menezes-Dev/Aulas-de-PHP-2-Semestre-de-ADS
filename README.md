@@ -1,545 +1,1013 @@
-# 🐘 Aulas de PHP — 2º Semestre de ADS (2026)
+# 🐘 Guia Completo de PHP — Básico, Orientação a Objetos, Web e MVC
 
-Resumo prático, anotações e códigos testados em aula durante a disciplina de **Desenvolvimento Web e Programação Orientada a Objetos com PHP** no curso de Análise e Desenvolvimento de Sistemas (UNINOVE).
+Repositório unificado contendo anotações teóricas, guias de referência e códigos práticos desenvolvidos na faculdade (**2º Semestre de ADS — UNINOVE — 2026**) e em estudos complementares.
 
 > 🔗 **Material complementar:** [Convenções de Nomenclatura (Camel, Pascal, Kebab e Snake Case) — Alura](https://www.alura.com.br/artigos/convencoes-nomenclatura-camel-pascal-kebab-snake-case?)
 
 ---
 
-## 📑 Índice
-1. [Fundamentos da Linguagem PHP](#1-fundamentos-da-linguagem-php)
-2. [Vetores (Arrays) — Aula 16/10/2026](#2-vetores-arrays--aula-16102026)
-3. [Herança na Orientação a Objetos — Aula 14/10/2026](#3-herança-na-orientação-a-objetos--aula-14102026)
-4. [Interfaces em PHP — Aula 21/10/2026](#4-interfaces-em-php--aula-21102026)
-5. [PHP na Web com HTML e Namespaces — Aula 30/10/2026](#5-php-na-web-com-html-e-namespaces--aula-30102026)
-6. [Arquitetura MVC — Aula 06/11/2026](#6-arquitetura-mvc--aula-06112026)
-7. [Diagrama de Sequência — Aula 11/11/2026](#7-diagrama-de-sequência--aula-11112026)
-8. [Conectando PHP ao Banco de Dados (PDO + MVC) — Aula 13/11/2026](#8-conectando-php-ao-banco-de-dados-pdo--mvc--aula-13112026)
-9. [Rotas MVC, Formulários e Métodos GET vs. POST — Aula 27/11/2026](#9-rotas-mvc-formulários-e-métodos-get-vs-post--aula-27112026)
-10. [Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP](#10-guia-de-referência-rápida-comandos-essenciais-e-recursos-da-linguagem-php)
-11. [Design Patterns (Padrões de Projeto)](#11-design-patterns-padrões-de-projeto)
+## 📑 Sumário
+
+### Parte I: PHP Básico e Estruturas da Linguagem
+- [1. Fundamentos, Sintaxe Básica, Entrada/Saída e Debug](#1-fundamentos-sintaxe-básica-entradasaída-e-debug)
+- [2. Operadores (Aritméticos, Atribuição, Lógicos e Comparação)](#2-operadores-aritméticos-atribuição-lógicos-e-comparação)
+- [3. Variáveis, Strings, Datas e Manipulação de Textos](#3-variáveis-strings-datas-e-manipulação-de-textos)
+- [4. Estruturas Condicionais (`if / else` e `switch`)](#4-estruturas-condicionais-if--else-e-switch)
+- [5. Estruturas de Repetição (Loops) e Incremento](#5-estruturas-de-repetição-loops-e-incremento)
+- [6. Funções no PHP](#6-funções-no-php)
+- [7. Vetores (Arrays Indexados, Associativos, Multidimensionais e de Objetos)](#7-vetores-arrays-indexados-associativos-multidimensionais-e-de-objetos)
+
+### Parte II: Programação Orientada a Objetos (POO)
+- [8. Classes, Objetos, Atributos e Métodos](#8-classes-objetos-atributos-e-métodos)
+- [9. Métodos com Argumentos](#9-métodos-com-argumentos)
+- [10. Encapsulamento (Getters e Setters)](#10-encapsulamento-getters-e-setters)
+- [11. Método Construtor (`__construct`)](#11-método-construtor-__construct)
+- [12. Herança (`extends`)](#12-herança-extends)
+- [13. Modificadores de Acesso (`public`, `protected`, `private`)](#13-modificadores-de-acesso-public-protected-private)
+- [14. Abstração (`abstract`)](#14-abstração-abstract)
+- [15. Constantes (`const`), `self::` e `parent::`](#15-constantes-const-self-e-parent)
+- [16. Métodos e Atributos Estáticos (`static`)](#16-métodos-e-atributos-estáticos-static)
+- [17. Polimorfismo](#17-polimorfismo)
+- [18. Interfaces (`interface` e `implements`)](#18-interfaces-interface-e-implements)
+- [19. Namespaces (`namespace` e `use`)](#19-namespaces-namespace-e-use)
+- [20. Referência e Clonagem de Objetos (`clone` e `__clone`)](#20-referência-e-clonagem-de-objetos-clone-e-__clone)
+- [21. Tratamento de Exceções (`try`, `catch`, `throw`)](#21-tratamento-de-exceções-try-catch-throw)
+
+### Parte III: Desenvolvimento Web, Arquitetura MVC e Banco de Dados
+- [22. PHP na Web com HTML, Modularização e Superglobais](#22-php-na-web-com-html-modularização-e-superglobais)
+- [23. Arquitetura MVC e Diagrama de Sequência](#23-arquitetura-mvc-e-diagrama-de-sequência)
+- [24. Conectando PHP ao Banco de Dados (PDO + MVC)](#24-conectando-php-ao-banco-de-dados-pdo--mvc)
+- [25. Rotas MVC, Formulários e Métodos GET vs. POST](#25-rotas-mvc-formulários-e-métodos-get-vs-post)
+- [26. Boas Práticas Modernas e Design Patterns](#26-boas-práticas-modernas-e-design-patterns)
 
 ---
 
-## 1. Fundamentos da Linguagem PHP
+## 1. Fundamentos, Sintaxe Básica, Entrada/Saída e Debug
 
-### Estrutura Condicional: `switch / case`
-```php
-<?php
-echo "Escolha a opção desejada: ";
-$opcao = fgets(STDIN);
+- **`<?php ?>`:** Delimitadores onde todo código PHP é escrito.
+- **`$`:** Prefixo obrigatório antes de declarar ou usar qualquer variável.
+- **`echo` / `print`:** Exibem informações no console ou tela.
+- **`\n` e `PHP_EOL`:** Quebra de linha no terminal (`PHP_EOL` é recomendado por se adaptar ao sistema operacional: `\n` no Linux/Mac e `\r\n` no Windows).
+- **`//` e `/* ... */`:** Comentários de uma linha e de múltiplas linhas.
+- **Tipagem Dinâmica e Cast:** O PHP não exige declaração prévia de tipo, mas permite conversão explícita (*Cast*), como `(int)` e `(float)`.
+- **Escopo:** Região do código onde uma variável existe e pode ser acessada.
 
-switch ($opcao) {
-    case 1:
-        echo "Você escolheu a opção de CADASTRAR" . PHP_EOL;
-        break;
-    case 2:
-        echo "Você escolheu a opção de MOSTRAR" . PHP_EOL;
-        break;
-    case 3:
-        echo "Você escolheu a opção de EXCLUIR" . PHP_EOL;
-        break;
-    case 4:
-        echo "Você escolheu a opção de SAIR" . PHP_EOL;
-        break;
-    default:
-        echo "OPÇÃO INVÁLIDA!!!" . PHP_EOL;
-}
-?>
-```
+### Entrada de Dados no Terminal (CLI)
+- **`fgets(STDIN)`:** Lê uma linha digitada pelo usuário no terminal como `string` (inclui o `\n` do Enter; usa-se `trim()` para limpar espaços/quebras).
+- **`readline("")`:** Lê uma linha do terminal de forma mais direta, exibindo o texto da pergunta na própria função.
 
-### Estruturas de Repetição: `for`, `while` e `do-while`
+    <?php
+    // 1. Usando fgets(STDIN) com trim()
+    echo "Digite seu nome: ";
+    $nome = trim(fgets(STDIN));
 
-**Laço `for`:**
-```php
-<?php
-for ($i = 0; $i <= 10; $i++) {
-    echo "Valor da Variável i = " . $i . PHP_EOL;
-}
-?>
-```
+    // 2. Usando readline() com Cast para inteiro
+    $idade = (int) readline("Digite sua idade: ");
 
-**Laço `while`:**
-```php
-<?php
-$i = 0;
-while ($i <= 10) {
-    echo "Valor da variável i = " . $i . PHP_EOL;
-    $i++;
-}
-?>
-```
+    echo "Olá, $nome! Você tem $idade anos." . PHP_EOL;
+    ?>
 
-**Laço `do-while`:**
-> Executa primeiro o bloco `do` e somente depois verifica a condição no `while`.
+### Funções de Inspeção e Debug
+- **`var_dump($var)`:** Exibe o tipo de dado, tamanho e valor completo da variável, array ou objeto.
+- **`print_r($var)`:** Exibe o conteúdo de arrays e objetos de forma mais legível para humanos.
+- **`isset($var)`:** Verifica se a variável existe e **não** é `null`.
+- **`empty($var)`:** Verifica se a variável está vazia (`""`, `0`, `null`, `false` ou `[]`).
+- **`die()` / `exit()`:** Interrompe imediatamente a execução do script.
 
-```php
-<?php
-$i = 0;
-do {
-    echo "Valor da variável i = " . $i . PHP_EOL;
-    $i++;
-} while ($i <= 10);
+    <?php
+    $dados = ["curso" => "ADS", "semestre" => 2];
 
-echo "Valor final da variável i = " . $i;
-?>
-```
+    var_dump($dados); // Mostra tipos (string, int) e tamanhos
+    print_r($dados);  // Mostra apenas chaves e valores
 
-### Operadores Aritméticos e de Atribuição
-```php
-<?php
-$valor = 10;
-$valor = $valor + 1;
-$valor++;    // Incremento de 1 em 1
-$valor += 1; // Atribuição composta (funciona também com -=, *=, /=)
-
-$valor = $valor + 2;
-$valor += 2;
-$valor -= 2;
-$valor *= 2;
-$valor /= 2;
-?>
-```
-
-### Introdução a Classes e Objetos
-
-**Arquivo `Carro.php`:**
-```php
-<?php
-class Carro {
-    // Propriedades ou Atributos
-    public $marca;
-    public $modelo;
-    public $cor;
-    public $km;
-    public $capacidadeTanque;
-    public $kmPorLitro;
-
-    // Método
-    public function calcularKm() {
-        return $this->capacidadeTanque * $this->kmPorLitro;
+    if (isset($dados["curso"]) && !empty($dados["curso"])) {
+        echo "Curso válido: " . $dados["curso"] . PHP_EOL;
     }
-}
-?>
-```
-
-**Instanciando a classe (`index.php`):**
-```php
-<?php
-include 'Carro.php';
-
-$novoCarro = new Carro();
-$novoCarro->marca = "VW";
-$novoCarro->modelo = "Fox";
-$novoCarro->cor = "Azul";
-$novoCarro->km = 15560;
-$novoCarro->capacidadeTanque = 50;
-$novoCarro->kmPorLitro = 12;
-
-echo "Marca: " . $novoCarro->marca . PHP_EOL;
-echo "Modelo: " . $novoCarro->modelo . PHP_EOL;
-echo "Cor: " . $novoCarro->cor . PHP_EOL;
-echo "Km: " . $novoCarro->km . PHP_EOL . PHP_EOL;
-echo "Função calcularKm(): " . $novoCarro->calcularKm();
-?>
-```
-
-### Arrays Indexados, `foreach` e Arrays Associativos
-
-**Array Indexado e `foreach`:**
-```php
-<?php
-$temperaturas = [15, 20, 18, 22, 30, 27, 24];
-$temperaturas[4] = 40;
-
-for ($i = 0; $i < count($temperaturas); $i++) {
-    echo "Dia " . ($i + 1) . " : " . $temperaturas[$i] . PHP_EOL;
-}
-
-echo "\n";
-
-foreach ($temperaturas as $temperatura) {
-    echo "Dia: " . $temperatura . PHP_EOL;
-}
-?>
-```
-
-**Array Associativo (Chave => Valor):**
-```php
-<?php
-$temperaturas = [
-    "domingo" => 20,
-    "segunda" => 35,
-    "terça"   => 30,
-    "quarta"  => 26,
-    "quinta"  => 20,
-    "sexta"   => 28,
-    "sabado"  => 32
-];
-
-echo "Domingo: " . $temperaturas["domingo"] . PHP_EOL;
-echo "Segunda: " . $temperaturas["segunda"] . PHP_EOL;
-echo "Terça: "   . $temperaturas["terça"]   . PHP_EOL;
-echo "Quarta: "  . $temperaturas["quarta"]  . PHP_EOL;
-echo "Quinta: "  . $temperaturas["quinta"]  . PHP_EOL;
-echo "Sexta: "   . $temperaturas["sexta"]   . PHP_EOL;
-echo "Sabado: "  . $temperaturas["sabado"]  . PHP_EOL;
-?>
-```
-
-### Atributos e Métodos Estáticos (`static`)
-> Os atributos e métodos estáticos executam e armazenam informações referentes à **classe**, podendo ser compartilhadas entre todos os objetos instanciados.
-
-**`Carro.php`:**
-```php
-<?php
-class Carro {
-    private $marca;
-    private $modelo;
-    private $cor;
-    private static $qtCarros; // Atributo estático
-
-    public function __construct($marca, $modelo, $cor) {
-        $this->marca = $marca;
-        $this->modelo = $modelo;
-        $this->cor = $cor;
-        self::$qtCarros++;
-    }
-
-    public function getMarca() { return $this->marca; }
-    public function getModelo() { return $this->modelo; }
-    public function getCor() { return $this->cor; }
-
-    // Método Estático
-    public static function getQtCarros() {
-        return self::$qtCarros;
-    }
-
-    public function mostrarDados() {
-        echo "Marca: " . $this->getMarca() . PHP_EOL;
-        echo "Modelo: " . $this->getModelo() . PHP_EOL;
-        echo "Cor: " . $this->getCor() . PHP_EOL;
-    }
-}
-?>
-```
-
-**`index.php`:**
-```php
-<?php
-include "Carro.php";
-
-$novoCarro = new Carro("VW", "Fox", "Azul");
-$novoCarro->mostrarDados();
-echo "\n";
-
-$novoCarro2 = new Carro("Chevrolet", "Onix", "Preto");
-$novoCarro2->mostrarDados();
-echo "\n";
-
-$novoCarro3 = new Carro("Fiat", "Palio", "Prata");
-$novoCarro3->mostrarDados();
-echo "\n";
-
-// Chamando o Método Estático diretamente pela classe
-echo "Quantidade de Carros: " . Carro::getQtCarros();
-?>
-```
+    ?>
 
 ---
 
-## 2. Vetores (Arrays) — Aula 16/10/2026
+## 2. Operadores (Aritméticos, Atribuição, Lógicos e Comparação)
 
-### Vetor Numérico Simples
-```php
-<?php
-$clima = []; // Definido como vetor
-$clima[0] = 25;
-$clima[1] = 30;
-$clima[2] = 28;
-$clima[3] = 23;
-$clima[4] = 10;
-$clima[5] = 15;
-$clima[6] = 26;
+### Lógicos e de Comparação
 
-echo "Vetor: " . PHP_EOL;
-echo "posição 0: " . $clima[0] . PHP_EOL;
-echo "posição 1: " . $clima[1] . PHP_EOL;
-echo "posição 2: " . $clima[2] . PHP_EOL;
-echo "posição 3: " . $clima[3] . PHP_EOL;
-echo "posição 4: " . $clima[4] . PHP_EOL;
-echo "posição 5: " . $clima[5] . PHP_EOL;
-echo "posição 6: " . $clima[6] . PHP_EOL;
-?>
-```
+| Operador | Significado |
+| :--- | :--- |
+| `&&` | E (AND) |
+| `\|\|` | OU (OR) |
+| `!` | Negação (NOT) |
+| `>` / `<` | Maior / Menor |
+| `>=` / `<=` | Maior ou igual / Menor ou igual |
+| `==` | Igual (compara apenas valor) |
+| `===` | Idêntico (compara valor **e** tipo) |
+| `!=` ou `<>` | Diferente |
 
-### `for` vs. `foreach` em Vetores
-> **Quando usar cada um?**  
-> * **`for`:** Escrita um pouco mais longa, mas permite controlar e acessar cada índice/posição individualmente.  
-> * **`foreach`:** Escrita mais limpa e simples; percorre e exibe todos os itens do vetor sequencialmente.
+### Aritméticos e Atribuição Composta
 
-```php
-<?php
-$Produto = ["Arroz", "Feijão", "Macarrão", "Feijão de Corda", "Batata", "Salada", "Picanha"];
+    <?php
+    $valor = 10;
+    $valor = $valor + 1;
+    $valor++;    // Incremento de 1 em 1
+    $valor += 1; // Atribuição composta
 
-echo "Vetor com FOR: " . PHP_EOL;
-for ($i = 0; $i < 7; $i++) {
-    echo "Posição $i: " . $Produto[$i] . PHP_EOL;
-}
-
-echo "\nVetor com FOREACH: " . PHP_EOL;
-foreach ($Produto as $p) {
-    echo "Produto: " . $p . PHP_EOL;
-}
-?>
-```
-
-### Vetor Multidimensional Associativo
-```php
-<?php
-// Vetor associativo dentro de outro vetor
-$Produto = [
-    ["Nome" => "Arroz",    "Quantidade" => 30],
-    ["Nome" => "Feijão",   "Quantidade" => 15],
-    ["Nome" => "Macarrão", "Quantidade" => 10]
-];
-
-foreach ($Produto as $p) {
-    echo "Nome do Produto: " . $p["Nome"] . PHP_EOL;
-    echo "Quantidade do Produto: " . $p["Quantidade"] . PHP_EOL . PHP_EOL;
-}
-?>
-```
-
-### Vetores de Objetos
-
-**`Produto.php`:**
-```php
-<?php
-class Produto {
-    private $nome;
-    private $quantidade;
-
-    public function __construct($nome, $quantidade) {
-        $this->nome = $nome;
-        $this->quantidade = $quantidade;
-    }
-
-    public function getNome() { return $this->nome; }
-    public function getQuantidade() { return $this->quantidade; }
-}
-?>
-```
-
-**`HelloWorld.php`:**
-```php
-<?php
-include "Produto.php";
-
-$produtos = [
-    new Produto("Arroz", 10),
-    new Produto("Feijão", 20),
-    new Produto("Macarrão", 1),
-    new Produto("Batata", 30),
-];
-
-foreach ($produtos as $p) {
-    echo "Nome do Produto: " . $p->getNome() . PHP_EOL;
-    echo "Quantidade: " . $p->getQuantidade() . PHP_EOL . PHP_EOL;
-}
-?>
-```
+    $valor += 2; // Soma 2
+    $valor -= 2; // Subtrai 2
+    $valor *= 2; // Multiplica por 2
+    $valor /= 2; // Divide por 2
+    ?>
 
 ---
 
-## 3. Herança na Orientação a Objetos — Aula 14/10/2026
+## 3. Variáveis, Strings, Datas e Manipulação de Textos
 
-A palavra-chave `extends` permite que uma classe filha herde atributos e métodos de uma classe pai (ex.: `class Vendedor extends Funcionario`).  
-Estrutura do projeto: `Funcionario.php`, `Vendedor.php`, `VendedorNivel1.php`, `VendedorNivel2.php`, `VendedorNivel3.php`, `Gerente.php` e `HelloWorld.php`.
+- **Aspas simples `'...'`:** Texto puro (string literal).
+- **Aspas duplas `"..."`:** Interpreta variáveis diretamente dentro do texto.
+- **Ponto (`.`):** Operador de concatenação de strings.
+- **`number_format($valor, 2, ',', '.')`:** Formata casas decimais e separadores numéricos.
+- **`DateTime`:** Classe nativa do PHP para trabalhar com datas e horas.
 
-**`Funcionario.php` (Classe Pai):**
-```php
-<?php
-class Funcionario {
-    private $matricula;
-    private $nome;
-    private $salarioBruto;
+    <?php
+    $valor = 10;
+    echo "Valor: " . $valor . PHP_EOL;
+    echo 'Aspas simples: texto puro ($valor não é interpretado)' . PHP_EOL;
+    echo "Aspas duplas: interpreta variáveis como $valor" . PHP_EOL;
+    echo number_format(10141500, 2, ',', '.') . PHP_EOL;
+    ?>
 
-    public function calcularBonificacao() {
-        return $this->salarioBruto * 0.05;
-    }
+### Principais Funções de Manipulação de Strings
 
-    public function getMatricula() { return $this->matricula; }
-    public function getNome() { return $this->nome; }
-    public function getSalarioBruto() { return $this->salarioBruto; }
-
-    public function setMatricula($matricula) { $this->matricula = $matricula; }
-    public function setNome($nome) { $this->nome = $nome; }
-    public function setSalarioBruto($salarioBruto) { $this->salarioBruto = $salarioBruto; }
-}
-?>
-```
-
-**`Vendedor.php`:**
-```php
-<?php
-class Vendedor extends Funcionario {
-    public function calcularComissao() {
-        return 100000 * 0.006;
-    }
-}
-?>
-```
-
-**Subclasses Especializadas (`VendedorNivel1.php`, `VendedorNivel2.php`, `VendedorNivel3.php` e `Gerente.php`):**
-```php
-<?php
-class VendedorNivel1 extends Vendedor {
-    public function calcularComissao() {
-        return 100000 * 0.01;
-    }
-}
-
-class VendedorNivel2 extends Vendedor {
-    public function calcularComissao() {
-        return 100000 * 0.006;
-    }
-}
-
-class VendedorNivel3 extends Vendedor {
-    public function calcularComissao() {
-        return 100000 * 0.004;
-    }
-}
-
-class Gerente extends Vendedor {
-    public function calcularComissao() {
-        return 300000 * 0.005;
-    }
-
-    public function calcularBonificacao() {
-        return parent::calcularBonificacao() + 500;
-    }
-}
-?>
-```
-
-**`HelloWorld.php` (Execução):**
-```php
-<?php
-include "Funcionario.php";
-include "Vendedor.php";
-include "VendedorNivel1.php";
-include "VendedorNivel2.php";
-include "VendedorNivel3.php";
-include "Gerente.php";
-
-$func = new Funcionario();
-$func->setMatricula(1010);
-$func->setNome("Pedro");
-$func->setSalarioBruto(3000);
-
-echo "*********** " . get_class($func) . " **************" . PHP_EOL;
-echo "Matricula: " . $func->getMatricula() . PHP_EOL;
-echo "Nome: " . $func->getNome() . PHP_EOL;
-echo "Salário: " . $func->getSalarioBruto() . PHP_EOL;
-echo "Bonificação (5%): " . $func->calcularBonificacao() . PHP_EOL;
-echo "Salário + Bonificação: " . ($func->getSalarioBruto() + $func->calcularBonificacao()) . PHP_EOL . PHP_EOL;
-
-$vendedor1 = new VendedorNivel1();
-$vendedor1->setMatricula(2020);
-$vendedor1->setNome("Francisca");
-$vendedor1->setSalarioBruto(3000);
-
-echo "*********** " . get_class($vendedor1) . " **************" . PHP_EOL;
-echo "Matricula: " . $vendedor1->getMatricula() . PHP_EOL;
-echo "Nome: " . $vendedor1->getNome() . PHP_EOL;
-echo "Salário: " . $vendedor1->getSalarioBruto() . PHP_EOL;
-echo "Bonificação (5%): " . $vendedor1->calcularBonificacao() . PHP_EOL;
-echo "Comissão: " . $vendedor1->calcularComissao() . PHP_EOL;
-echo "Salário + Bonificação + Comissão: " . ($vendedor1->getSalarioBruto() + $vendedor1->calcularBonificacao() + $vendedor1->calcularComissao()) . PHP_EOL . PHP_EOL;
-
-$gerente = new Gerente();
-$gerente->setMatricula(2023);
-$gerente->setNome("Sandra");
-$gerente->setSalarioBruto(6500);
-
-echo "*********** " . get_class($gerente) . " **************" . PHP_EOL;
-echo "Matricula: " . $gerente->getMatricula() . PHP_EOL;
-echo "Nome: " . $gerente->getNome() . PHP_EOL;
-echo "Salário: " . $gerente->getSalarioBruto() . PHP_EOL;
-echo "Bonificação (5% + 500): " . $gerente->calcularBonificacao() . PHP_EOL;
-echo "Comissão: " . $gerente->calcularComissao() . PHP_EOL;
-echo "Salário + Bonificação + Comissão: " . ($gerente->getSalarioBruto() + $gerente->calcularBonificacao() + $gerente->calcularComissao()) . PHP_EOL;
-?>
-```
+| Função | O que faz | Exemplo | Resultado |
+| :--- | :--- | :--- | :--- |
+| `strlen($str)` | Conta o número de bytes/caracteres | `strlen("PHP")` | `3` |
+| `trim($str)` | Remove espaços no início e no fim | `trim("  oi  ")` | `"oi"` |
+| `strtoupper($str)` | Converte para MAIÚSCULAS | `strtoupper("ads")` | `"ADS"` |
+| `strtolower($str)` | Converte para minúsculas | `strtolower("PHP")` | `"php"` |
+| `str_replace($a, $b, $str)` | Substitui trechos de texto | `str_replace("a", "@", "casa")` | `"c@s@"` |
+| `explode($sep, $str)` | Quebra uma string em um Array | `explode(",", "a,b,c")` | `["a", "b", "c"]` |
+| `implode($sep, $arr)` | Junta um Array em uma string | `implode("-", ["a", "b"])` | `"a-b"` |
 
 ---
 
-## 4. Interfaces em PHP — Aula 21/10/2026
+## 4. Estruturas Condicionais (`if / else` e `switch`)
 
-> **Conceito:** Uma `interface` define um contrato com **métodos abstratos** (apenas a assinatura do método, sem chaves `{}` ou implementação). As classes que a utilizam usam `implements` e são obrigadas a implementar o método.
+### `if / else`
 
-**`Notificacao.php`:**
-```php
-<?php
-interface Notificacao {
-    public function enviarNotificacao($mensagem);
-}
-?>
-```
+    <?php
+    $media = 7.5;
 
-**`Gerente.php` e `VendedorNivel1.php` implementando a interface:**
-```php
-<?php
-include "Notificacao.php";
-
-class VendedorNivel1 extends Vendedor implements Notificacao {
-    public function calcularComissao() {
-        return 100000 * 0.01;
+    if ($media >= 7) {
+        echo "Aprovado: " . $media . PHP_EOL;
+    } else {
+        echo "Aluno em recuperação" . PHP_EOL;
     }
+    ?>
 
-    public function enviarNotificacao($mensagem) {
-        echo "Enviando email: " . $mensagem . PHP_EOL;
-    }
-}
+### `switch / case` (Ideal para opções fixas)
 
-class Gerente extends Vendedor implements Notificacao {
-    public function calcularComissao() {
-        return 300000 * 0.005;
-    }
+    <?php
+    echo "Escolha a opção desejada: ";
+    $opcao = fgets(STDIN);
 
-    public function calcularBonificacao() {
-        return parent::calcularBonificacao() + 500;
+    switch ($opcao) {
+        case 1:
+            echo "Você escolheu a opção de CADASTRAR" . PHP_EOL;
+            break;
+        case 2:
+            echo "Você escolheu a opção de MOSTRAR" . PHP_EOL;
+            break;
+        case 3:
+            echo "Você escolheu a opção de EXCLUIR" . PHP_EOL;
+            break;
+        case 4:
+            echo "Você escolheu a opção de SAIR" . PHP_EOL;
+            break;
+        default:
+            echo "OPÇÃO INVÁLIDA!!!" . PHP_EOL;
+            break;
     }
-
-    public function enviarNotificacao($mensagem) {
-        echo "Enviando email: " . $mensagem . PHP_EOL;
-    }
-}
-?>
-```
+    ?>
 
 ---
 
-## 5. PHP na Web com HTML e Namespaces — Aula 30/10/2026
+## 5. Estruturas de Repetição (Loops) e Incremento
+
+- **`++$v` / `--$v`:** Pré-incremento / Pré-decremento (altera antes de usar o valor).
+- **`$v++` / `$v--`:** Pós-incremento / Pós-decremento (usa o valor e altera depois).
+
+    <?php
+    // Loop FOR
+    for ($i = 0; $i <= 10; $i++) {
+        echo "Valor da variável i = " . $i . PHP_EOL;
+    }
+
+    // Loop WHILE
+    $valor = 25;
+    $minimoValor = 10;
+    while ($valor >= $minimoValor) {
+        echo "Valor = " . --$valor . " | Mínimo valor = " . $minimoValor . PHP_EOL;
+    }
+
+    // Loop DO-WHILE (executa ao menos 1 vez antes de testar a condição)
+    $i = 0;
+    do {
+        echo "Valor da variável i = " . $i . PHP_EOL;
+        $i++;
+    } while ($i <= 10);
+    ?>
+
+---
+
+## 6. Funções no PHP
+
+    <?php
+    function saudacao($nome) {
+        return "Olá, " . $nome . PHP_EOL;
+    }
+
+    echo saudacao("Artur");
+    ?>
+
+---
+
+## 7. Vetores (Arrays Indexados, Associativos, Multidimensionais e de Objetos)
+
+- Usamos arrays para guardar múltiplas informações em uma única variável.
+- **`for` vs. `foreach`:**
+  - **`for`:** Permite controlar e acessar índices/posições específicas.
+  - **`foreach`:** Percorre todos os elementos do array automaticamente, um por um, com escrita mais limpa.
+
+### Principais Funções de Arrays
+
+| Função | O que faz | Exemplo |
+| :--- | :--- | :--- |
+| `count($arr)` | Retorna a quantidade de itens do array | `count([10, 20, 30])` $\rightarrow$ `3` |
+| `array_push($arr, $val)` | Adiciona um item no final do array | `array_push($lista, "Uva")` |
+| `array_pop($arr)` | Remove e retorna o último item | `array_pop($lista)` |
+| `in_array($val, $arr)` | Verifica se um valor existe no array | `in_array("Arroz", $produtos)` |
+| `array_key_exists($k, $arr)` | Verifica se uma chave existe no array | `array_key_exists("nome", $user)` |
+| `sort($arr)` / `rsort($arr)` | Ordena valores (crescente / decrescente) | `sort($numeros)` |
+
+### 1. Array Indexado (`for` e `foreach`)
+
+    <?php
+    $temperaturas = [15, 20, 18, 22, 30, 27, 24];
+    $temperaturas[4] = 40;
+
+    // Percorrendo com FOR
+    for ($i = 0; $i < count($temperaturas); $i++) {
+        echo "Dia " . ($i + 1) . ": " . $temperaturas[$i] . PHP_EOL;
+    }
+
+    // Percorrendo com FOREACH
+    foreach ($temperaturas as $temperatura) {
+        echo "Temperatura: " . $temperatura . PHP_EOL;
+    }
+    ?>
+
+### 2. Array Associativo (`Chave => Valor`)
+
+    <?php
+    $temperaturas = [
+        "domingo" => 20,
+        "segunda" => 35,
+        "terça"   => 30,
+        "quarta"  => 26,
+        "quinta"  => 20,
+        "sexta"   => 28,
+        "sabado"  => 32
+    ];
+
+    echo "Domingo: " . $temperaturas["domingo"] . PHP_EOL;
+    echo "Segunda: " . $temperaturas["segunda"] . PHP_EOL;
+    ?>
+
+### 3. Array Multidimensional Associativo
+
+    <?php
+    $produtos = [
+        ["Nome" => "Arroz",    "Quantidade" => 30],
+        ["Nome" => "Feijão",   "Quantidade" => 15],
+        ["Nome" => "Macarrão", "Quantidade" => 10]
+    ];
+
+    foreach ($produtos as $p) {
+        echo "Nome do Produto: " . $p["Nome"] . PHP_EOL;
+        echo "Quantidade: " . $p["Quantidade"] . PHP_EOL . PHP_EOL;
+    }
+    ?>
+
+### 4. Vetores de Objetos
+
+    <?php
+    class ProdutoItem {
+        private $nome;
+        private $quantidade;
+
+        public function __construct($nome, $quantidade) {
+            $this->nome = $nome;
+            $this->quantidade = $quantidade;
+        }
+
+        public function getNome() { return $this->nome; }
+        public function getQuantidade() { return $this->quantidade; }
+    }
+
+    $produtos = [
+        new ProdutoItem("Arroz", 10),
+        new ProdutoItem("Feijão", 20),
+        new ProdutoItem("Macarrão", 1),
+        new ProdutoItem("Batata", 30),
+    ];
+
+    foreach ($produtos as $p) {
+        echo "Nome do Produto: " . $p->getNome() . PHP_EOL;
+        echo "Quantidade: " . $p->getQuantidade() . PHP_EOL . PHP_EOL;
+    }
+    ?>
+
+---
+
+## 8. Classes, Objetos, Atributos e Métodos
+
+- **Classe (`class`):** O molde que define a estrutura e comportamento do objeto.
+- **Objeto:** Instância da classe criada com `new` que armazena dados na memória.
+- **Atributos (Propriedades):** Características da classe (declarados primeiro por boa prática).
+- **Métodos:** Ações da classe.
+- **`$this->`:** Acessa atributos e métodos da própria classe internamente. Fora da classe, usa-se `$objeto->`.
+- **`include` / `require`:** Importam arquivos externos (ex.: `include "Carro.php";`).
+
+### Arquivo `Carro.php`
+
+    <?php
+    class Carro {
+        // Propriedades ou Atributos
+        public $marca;
+        public $modelo;
+        public $cor;
+        public $km;
+        public $capacidadeTanque = 50;
+        public $kmPorLitro = 12;
+
+        // Método
+        public function calcularKm() {
+            return $this->capacidadeTanque * $this->kmPorLitro;
+        }
+    }
+    ?>
+
+### Arquivo `index.php`
+
+    <?php
+    include "Carro.php";
+
+    $novoCarro = new Carro();
+    $novoCarro->marca = "VW";
+    $novoCarro->modelo = "Fox";
+    $novoCarro->cor = "Azul";
+    $novoCarro->km = 95560;
+
+    echo "Marca: " . $novoCarro->marca . PHP_EOL;
+    echo "Modelo: " . $novoCarro->modelo . PHP_EOL;
+    echo "Cor: " . $novoCarro->cor . PHP_EOL;
+    echo "Km: " . $novoCarro->km . PHP_EOL;
+    echo "Autonomia (Rodagem): " . $novoCarro->calcularKm() . " km" . PHP_EOL;
+    ?>
+
+### Exemplo 2: Classe `Pessoa` (Condicionais dentro de Métodos)
+
+    <?php
+    class Pessoa {
+        public $nome;
+        public $idade;
+
+        public function falar() {
+            echo $this->nome . " de " . $this->idade . " anos acabou de falar." . PHP_EOL;
+        }
+
+        public function idadeVoto() {
+            if ($this->idade >= 18) {
+                return "Pode votar";
+            } else {
+                return "Não pode votar";
+            }
+        }
+    }
+
+    $artur = new Pessoa();
+    $artur->nome = "Artur M Alves";
+    $artur->idade = 25;
+    $artur->falar();
+    echo "Pode votar? " . $artur->idadeVoto() . PHP_EOL;
+    ?>
+
+---
+
+## 9. Métodos com Argumentos
+
+- Recebem parâmetros entre parênteses `($argumento)` que existem apenas dentro do escopo daquele método.
+
+    <?php
+    class ProdutoDesconto {
+        public $preco = 100;
+        public $valorComDesconto;
+
+        // Valida desconto entre 0% e 4%
+        public function calcularDesconto($percentualDescontoVendedor) {
+            if ($percentualDescontoVendedor < 0) {
+                $percentualDescontoVendedor = 0;
+            } elseif ($percentualDescontoVendedor > 4) {
+                $percentualDescontoVendedor = 4;
+            }
+
+            $desconto = $this->preco * ($percentualDescontoVendedor / 100);
+            $this->valorComDesconto = $this->preco - $desconto;
+
+            return $desconto;
+        }
+    }
+    ?>
+
+---
+
+## 10. Encapsulamento (Getters e Setters)
+
+- **Regra geral:** Os atributos da classe devem ser `private` para proteger os dados.
+- **Setters (`set`):** Atribuem valores aos atributos privados (recebem parâmetros e podem validar dados, ex.: `filter_var()`).
+- **Getters (`get`):** Retornam os valores dos atributos privados.
+
+    <?php
+    class Login {
+        private $email;
+        private $senha;
+
+        public function getEmail() {
+            return $this->email;
+        }
+
+        public function setEmail($e) {
+            $this->email = $e;
+        }
+
+        public function getSenha() {
+            return $this->senha;
+        }
+
+        public function setSenha($s) {
+            $this->senha = $s;
+        }
+    }
+
+    $logar = new Login();
+    $logar->setEmail("teste@teste.com");
+    $logar->setSenha("123456");
+
+    echo $logar->getEmail() . PHP_EOL;
+    echo $logar->getSenha() . PHP_EOL;
+    ?>
+
+---
+
+## 11. Método Construtor (`__construct`)
+
+- Executado automaticamente no momento em que a classe é instanciada com `new`.
+- Permite inicializar atributos e chamar métodos internos logo na criação do objeto.
+
+    <?php
+    class LoginConstrutor {
+        private $email;
+        private $senha;
+        private $nome;
+
+        public function __construct($email, $senha, $nome) {
+            $this->nome = $nome;
+            $this->setEmail($email);
+            $this->setSenha($senha);
+        }
+
+        public function getEmail() { return $this->email; }
+        public function setEmail($e) { $this->email = $e; }
+
+        public function getSenha() { return $this->senha; }
+        public function setSenha($s) { $this->senha = $s; }
+
+        public function getNome() { return $this->nome; }
+
+        public function logar() {
+            echo "Logado com sucesso!" . PHP_EOL;
+        }
+    }
+
+    $logar = new LoginConstrutor("teste@teste.com", "123456", "Artur M");
+    $logar->logar();
+    echo $logar->getNome() . PHP_EOL;
+    ?>
+
+---
+
+## 12. Herança (`extends`)
+
+- Permite que classes filhas herdem atributos e métodos de uma **classe pai** genérica usando `extends`, reaproveitando código.
+
+### Exemplo 1: `Veiculo`, `Carro` e `Moto`
+
+    <?php
+    class Veiculo {
+        public $modelo;
+        public $cor;
+        public $ano;
+
+        public function andar() {
+            echo "Andou" . PHP_EOL;
+        }
+
+        public function parar() {
+            echo "Parou" . PHP_EOL;
+        }
+    }
+
+    class CarroVeiculo extends Veiculo {
+        public function ligarLimpador() {
+            echo "Limpando em 3, 2, 1" . PHP_EOL;
+        }
+    }
+
+    class Moto extends Veiculo {
+        public function darGrau() {
+            echo "Dando grau em 3, 2, 1" . PHP_EOL;
+        }
+    }
+
+    $carro = new CarroVeiculo();
+    $carro->modelo = "Gol";
+    $carro->cor = "Vermelho";
+    $carro->ano = 2018;
+    $carro->andar();
+    $carro->ligarLimpador();
+    ?>
+
+### Exemplo 2: Hierarquia Corporativa (`Funcionario`, `Vendedor`, `VendedorNivel1/2/3` e `Gerente`)
+
+    <?php
+    class Funcionario {
+        private $matricula;
+        private $nome;
+        private $salarioBruto;
+
+        public function calcularBonificacao() {
+            return $this->salarioBruto * 0.05;
+        }
+
+        public function getMatricula() { return $this->matricula; }
+        public function getNome() { return $this->nome; }
+        public function getSalarioBruto() { return $this->salarioBruto; }
+
+        public function setMatricula($matricula) { $this->matricula = $matricula; }
+        public function setNome($nome) { $this->nome = $nome; }
+        public function setSalarioBruto($salarioBruto) { $this->salarioBruto = $salarioBruto; }
+    }
+
+    class Vendedor extends Funcionario {
+        public function calcularComissao() {
+            return 100000 * 0.006;
+        }
+    }
+
+    class VendedorNivel1 extends Vendedor {
+        public function calcularComissao() {
+            return 100000 * 0.01;
+        }
+    }
+
+    class VendedorNivel2 extends Vendedor {
+        public function calcularComissao() {
+            return 100000 * 0.006;
+        }
+    }
+
+    class VendedorNivel3 extends Vendedor {
+        public function calcularComissao() {
+            return 100000 * 0.004;
+        }
+    }
+
+    class Gerente extends Vendedor {
+        public function calcularComissao() {
+            return 300000 * 0.005;
+        }
+
+        public function calcularBonificacao() {
+            return parent::calcularBonificacao() + 500;
+        }
+    }
+
+    // Execução e teste das classes
+    $func = new Funcionario();
+    $func->setMatricula(1010);
+    $func->setNome("Pedro");
+    $func->setSalarioBruto(3000);
+
+    echo "*********** " . get_class($func) . " **************" . PHP_EOL;
+    echo "Nome: " . $func->getNome() . " | Bonificação (5%): " . $func->calcularBonificacao() . PHP_EOL;
+
+    $vendedor1 = new VendedorNivel1();
+    $vendedor1->setMatricula(2020);
+    $vendedor1->setNome("Francisca");
+    $vendedor1->setSalarioBruto(3000);
+
+    echo "*********** " . get_class($vendedor1) . " **************" . PHP_EOL;
+    echo "Nome: " . $vendedor1->getNome() . " | Comissão: " . $vendedor1->calcularComissao() . PHP_EOL;
+
+    $gerente = new Gerente();
+    $gerente->setMatricula(2023);
+    $gerente->setNome("Sandra");
+    $gerente->setSalarioBruto(6500);
+
+    echo "*********** " . get_class($gerente) . " **************" . PHP_EOL;
+    echo "Nome: " . $gerente->getNome() . " | Bonificação (5% + 500): " . $gerente->calcularBonificacao() . PHP_EOL;
+    ?>
+
+---
+
+## 13. Modificadores de Acesso (`public`, `protected`, `private`)
+
+- **`public`:** Acessível de qualquer lugar (dentro da classe, nas classes filhas e fora da classe via objeto).
+- **`protected`:** Acessível dentro da própria classe e por todas as classes filhas (herança). Fora delas, apenas via *getters* e *setters*.
+- **`private`:** Visível **somente** dentro da classe que o declarou (nem as classes filhas têm acesso direto).
+
+    <?php
+    class VeiculoAcesso {
+        protected $modelo;
+
+        private function andar() {
+            echo "Andou" . PHP_EOL;
+        }
+
+        public function mostrarAcao() {
+            $this->andar();
+        }
+    }
+
+    class CarroAcesso extends VeiculoAcesso {
+        public function setModelo($m) {
+            $this->modelo = $m; // Permitido porque $modelo é protected
+        }
+
+        public function getModelo() {
+            return $this->modelo;
+        }
+    }
+
+    $carro = new CarroAcesso();
+    $carro->setModelo("Hilux");
+    echo $carro->getModelo() . PHP_EOL;
+    $carro->mostrarAcao();
+    ?>
+
+---
+
+## 14. Abstração (`abstract`)
+
+- Uma **classe abstrata** (`abstract class`) serve apenas como modelo base e **não pode ser instanciada diretamente** com `new`.
+- **Métodos abstratos** (`abstract protected function ...`) obrigam todas as classes filhas a implementarem aqueles métodos.
+
+    <?php
+    abstract class Banco {
+        protected $saldo;
+        protected $limiteSaque;
+        protected $juros;
+
+        abstract protected function sacar($s);
+        abstract protected function depositar($d);
+    }
+
+    class Itau extends Banco {
+        public function sacar($s) {
+            $this->saldo -= $s;
+            echo "Sacou: " . $s . PHP_EOL;
+        }
+
+        public function depositar($d) {
+            $this->saldo += $d;
+            echo "Depositou: " . $d . PHP_EOL;
+        }
+    }
+
+    class Bradesco extends Banco {
+        public function sacar($s) {
+            $this->saldo -= $s;
+        }
+
+        public function depositar($d) {
+            $this->saldo += $d;
+        }
+    }
+    ?>
+
+---
+
+## 15. Constantes (`const`), `self::` e `parent::`
+
+- **`const`:** Define valores fixos dentro da classe.
+- **`self::`:** Acessa constantes ou membros estáticos da **própria classe**.
+- **`parent::`:** Acessa constantes ou métodos da **classe pai** (mesmo quando sobrescritos na classe filha).
+
+    <?php
+    class PessoaConst {
+        const nome = "Artur";
+
+        public function exibirNome() {
+            echo self::nome . PHP_EOL; // Imprime "Artur"
+        }
+    }
+
+    class ArturConst extends PessoaConst {
+        const nome = "Alves";
+
+        public function exibirNome() {
+            echo parent::nome . PHP_EOL; // Referencia a constante da classe pai ("Artur")
+        }
+    }
+
+    $artur = new ArturConst();
+    $artur->exibirNome();
+    ?>
+
+---
+
+## 16. Métodos e Atributos Estáticos (`static`)
+
+- Membros `static` pertencem à **classe** (não ao objeto individual) e são compartilhados entre todas as instâncias.
+- Acessados diretamente pela classe usando o **Operador de Resolução de Escopo (`::`)**, sem necessidade de `new`.
+
+### Exemplo 1: Login Estático
+
+    <?php
+    class LoginEstatico {
+        public static $user;
+
+        public static function verificaLogin() {
+            echo "O usuário " . self::$user . " está logado!" . PHP_EOL;
+        }
+    }
+
+    LoginEstatico::$user = "admin";
+    LoginEstatico::verificaLogin();
+    ?>
+
+### Exemplo 2: Contador de Instâncias (`Carro::getQtCarros()`)
+
+    <?php
+    class CarroContador {
+        private $marca;
+        private $modelo;
+        private $cor;
+        private static $qtCarros; // Compartilhado entre todos os objetos
+
+        public function __construct($marca, $modelo, $cor) {
+            $this->marca = $marca;
+            $this->modelo = $modelo;
+            $this->cor = $cor;
+            self::$qtCarros++;
+        }
+
+        public function getMarca() { return $this->marca; }
+        public function getModelo() { return $this->modelo; }
+        public function getCor() { return $this->cor; }
+
+        public static function getQtCarros() {
+            return self::$qtCarros;
+        }
+
+        public function mostrarDados() {
+            echo "Marca: " . $this->getMarca() . " | Modelo: " . $this->getModelo() . " | Cor: " . $this->getCor() . PHP_EOL;
+        }
+    }
+
+    $c1 = new CarroContador("VW", "Fox", "Azul");
+    $c2 = new CarroContador("Chevrolet", "Onix", "Preto");
+    $c3 = new CarroContador("Fiat", "Palio", "Prata");
+
+    echo "Quantidade de Carros criados: " . CarroContador::getQtCarros() . PHP_EOL;
+    ?>
+
+---
+
+## 17. Polimorfismo
+
+- Ocorre quando uma classe filha reescreve/sobrescreve um método herdado da classe pai para alterar seu comportamento.
+
+    <?php
+    class Animal {
+        public function andar() {
+            echo "O animal andou" . PHP_EOL;
+        }
+
+        public function correr() {
+            echo "O animal correu" . PHP_EOL;
+        }
+    }
+
+    class Cavalo extends Animal {
+        // Reescrevendo o método andar()
+        public function andar() {
+            $this->correr();
+        }
+    }
+
+    $animal = new Cavalo();
+    $animal->andar(); // Executa o método sobrescrito na classe Cavalo
+    ?>
+
+---
+
+## 18. Interfaces (`interface` e `implements`)
+
+- Define um **contrato** com assinaturas de métodos públicos (sem corpo `{}`).
+- Classes que utilizam a interface usam **`implements`** e são obrigadas a implementar todos os métodos definidos nela com os mesmos parâmetros.
+
+### Exemplo 1: Interface `Crud`
+
+    <?php
+    interface Crud {
+        public function create($data);
+        public function read();
+        public function update();
+        public function delete();
+    }
+
+    class Noticias implements Crud {
+        public function create($data) { /* Lógica de criação */ }
+        public function read() { /* Lógica de leitura */ }
+        public function update() { /* Lógica de atualização */ }
+        public function delete() { /* Lógica de exclusão */ }
+    }
+    ?>
+
+### Exemplo 2: Interface `Notificacao` Aplicada à Hierarquia
+
+    <?php
+    interface Notificacao {
+        public function enviarNotificacao($mensagem);
+    }
+
+    class GerenteNotificavel extends Vendedor implements Notificacao {
+        public function calcularComissao() {
+            return 300000 * 0.005;
+        }
+
+        public function calcularBonificacao() {
+            return parent::calcularBonificacao() + 500;
+        }
+
+        public function enviarNotificacao($mensagem) {
+            echo "Enviando email: " . $mensagem . PHP_EOL;
+        }
+    }
+    ?>
+
+---
+
+## 19. Namespaces (`namespace` e `use`)
+
+- Evitam conflitos de nomes quando duas classes possuem o mesmo nome em arquivos/pastas diferentes.
+- Usa-se `namespace` no topo do arquivo e `use` (com ou sem apelido `as`) ou o caminho completo (`\namespace\Classe`) para instanciar.
+
+### Arquivo `fornecedor1/Produto.php`
+
+    <?php
+    namespace fornecedor_principal;
+
+    class Produto {
+        public function mostrarDetalhes() {
+            echo "Detalhes do Produto do Fornecedor 1";
+        }
+    }
+    ?>
+
+### Arquivo `fornecedor2/Produto.php`
+
+    <?php
+    namespace fornecedor_secundario;
+
+    class Produto {
+        public function mostrarDetalhes() {
+            echo "Detalhes do Produto do Fornecedor 2";
+        }
+    }
+    ?>
+
+### Arquivo `index.php`
+
+    <?php
+    require_once "fornecedor1/Produto.php";
+    require_once "fornecedor2/Produto.php";
+
+    use fornecedor_principal\Produto;
+    use fornecedor_secundario\Produto as ProdutoSecundario;
+
+    // Forma 1: Usando o "use" direto
+    $produto1 = new Produto();
+    $produto1->mostrarDetalhes();
+
+    echo "<br>";
+
+    // Forma 2: Usando apelido (as) ou caminho completo (\fornecedor_secundario\Produto)
+    $produto2 = new ProdutoSecundario();
+    $produto2->mostrarDetalhes();
+    ?>
+
+---
+
+## 20. Referência e Clonagem de Objetos (`clone` e `__clone`)
+
+- **Referência (`$b = $a`):** Ambos apontam para o mesmo objeto na memória; alterar um altera o outro.
+- **Clonagem (`$b = clone $a`):** Cria uma cópia independente na memória e dispara automaticamente o método mágico `__clone()`.
+
+    <?php
+    class PessoaClone {
+        public $idade;
+
+        public function __clone() {
+            echo "Clonagem de objetos realizada!" . PHP_EOL;
+        }
+    }
+
+    $pessoa = new PessoaClone();
+    $pessoa->idade = 25;
+
+    $pessoa2 = clone $pessoa;
+    $pessoa2->idade = 35;
+
+    echo $pessoa->idade . PHP_EOL;  // Imprime 25
+    echo $pessoa2->idade . PHP_EOL; // Imprime 35
+    ?>
+
+---
+
+## 21. Tratamento de Exceções (`try`, `catch`, `throw`)
+
+- **`throw new Exception($msg, $cod)`:** Lança uma exceção quando ocorre um erro ou regra inválida.
+- **`try { ... } catch (Exception $e) { ... }`:** Captura e trata a exceção, permitindo ler `getMessage()`, `getCode()`, `getLine()` e `getFile()`.
+
+    <?php
+    class Newsletter {
+        public function cadastrarEmail($email) {
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                throw new Exception("Este email é inválido!", 1);
+            } else {
+                echo "Email cadastrado com sucesso!" . PHP_EOL;
+            }
+        }
+    }
+
+    $newsletter = new Newsletter();
+
+    try {
+        $newsletter->cadastrarEmail("contato@");
+    } catch (Exception $e) {
+        echo "Mensagem: " . $e->getMessage() . PHP_EOL;
+        echo "Código: " . $e->getCode() . PHP_EOL;
+        echo "Linha: " . $e->getLine() . PHP_EOL;
+        echo "Arquivo: " . $e->getFile() . PHP_EOL;
+    }
+    ?>
+
+---
+
+## 22. PHP na Web com HTML, Modularização e Superglobais
 
 > **Ambiente Local (VS Code + XAMPP):**  
 > 1. Ligue o módulo **Apache** no painel do XAMPP.  
-> 2. Salve os arquivos na pasta `htdocs` e acesse no navegador via `http://localhost/nome_do_arquivo.php`.  
+> 2. Salve os arquivos na pasta `htdocs` e acesse via `http://localhost/nome_do_arquivo.php`.  
 > 3. Todo arquivo que mistura HTML e PHP precisa ter extensão `.php`.  
 > 4. No navegador, `PHP_EOL` não quebra linha visualmente — utilize a tag HTML `"<br>"`.
 
-### Misturando PHP com HTML (`index.php`)
-```php
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PHP na Web</title>
-</head>
-<body>
+### Superglobais Web
+- **`$_GET`:** Captura parâmetros enviados pela URL (ex.: `index.php?acao=listar` $\rightarrow$ `$_GET['acao']`).
+- **`$_POST`:** Captura dados enviados de forma oculta por formulários HTML (`method="POST"`).
+- **`$_SESSION`:** Armazena dados do usuário entre várias páginas (ex.: login/carrinho de compras, exige `session_start()` no topo).
+
+### Modularização com `include` (`header.php`, `footer.php` e `index.php`)
+
+**`header.php`:**
+
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PHP na Web</title>
+    </head>
+    <body>
+
+**`footer.php`:**
+
+    </body>
+    </html>
+
+**`index.php`:**
+
+    <?php include "header.php"; ?>
     <h1>Uninove - Universidade Nove De Julho</h1>
 
     <?php 
@@ -556,566 +1024,229 @@ class Gerente extends Vendedor implements Notificacao {
             echo "Valor da variável i: " . $i . "<br>";
         }
     ?>
-</body>
-</html>
-```
-
-### Modularização com `include` (`header.php`, `footer.php` e `index.php`)
-
-**`header.php`:**
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-```
-
-**`footer.php`:**
-```html
-</body>
-</html>
-```
-
-**`index.php`:**
-```php
-<?php include "header.php"; ?>
-<?php echo "<h1>Uninove - Universidade Nove De Julho</h1>"; ?>
-<?php include "footer.php"; ?>
-```
-
-### Namespaces (Evitando conflito de classes com mesmo nome)
-
-**`fornecedor1/Produto.php`:**
-```php
-<?php
-namespace fornecedor_principal;
-
-class Produto {
-    public function mostrarDetalhes() {
-        echo "Detalhes do Produto do Fornecedor 1";
-    }
-}
-?>
-```
-
-**`fornecedor2/Produto.php`:**
-```php
-<?php
-namespace fornecedor_secundario;
-
-class Produto {
-    public function mostrarDetalhes() {
-        echo "Detalhes do Produto do Fornecedor 2";
-    }
-}
-?>
-```
-
-**`index.php` (Usando `use` ou caminho completo do namespace):**
-```php
-<?php 
-require_once "header.php";
-require_once "fornecedor1/Produto.php";
-require_once "fornecedor2/Produto.php";
-
-use fornecedor_principal\Produto;
-
-$produto1 = new Produto();
-$produto1->mostrarDetalhes();
-
-echo "<br>";
-
-$produto2 = new \fornecedor_secundario\Produto();
-$produto2->mostrarDetalhes();
-
-require_once "footer.php";
-?>
-```
+    <?php include "footer.php"; ?>
 
 ---
 
-## 6. Arquitetura MVC — Aula 06/11/2026
+## 23. Arquitetura MVC e Diagrama de Sequência
 
 A arquitetura **MVC** divide a aplicação em três camadas de responsabilidade para facilitar a manutenção:
-* **Model (Modelo):** Regras de negócio e comunicação com o Banco de Dados.
-* **View (Visão):** Interface visual apresentada ao usuário (Front-end / HTML).
-* **Controller (Controlador):** Intermedia as requisições entre a View e o Model (Back-end).
+- **Model (Modelo):** Regras de negócio e comunicação com o Banco de Dados.
+- **View (Visão):** Interface visual apresentada ao usuário (Front-end / HTML).
+- **Controller (Controlador):** Intermedia as requisições entre a View e o Model (Back-end).
 
 ### Estrutura de Pastas
-```text
-projeto/
-├── index.php
-├── controller/
-│   └── ProdutoController.php
-├── model/
-│   └── Produto.php
-└── view/
-    └── listadeprodutos.php
-```
 
-**`index.php`:**
-```php
-<?php 
-require_once "controller/ProdutoController.php";
+    projeto/
+    ├── index.php
+    ├── controller/
+    │   └── ProdutoController.php
+    ├── model/
+    │   └── Produto.php
+    └── view/
+        ├── listadeprodutos.php
+        └── cadastroproduto.php
 
-$controller = new ProdutoController();
-$controller->listarProdutos();
-?>
-```
+### Fluxo MVC (Diagrama de Sequência)
 
-**`model/Produto.php`:**
-```php
-<?php
-namespace model;
-
-class Produto {
-    private $codigo;
-    private $produto;
-    private $precoUnitario;
-
-    public function __construct($codigo, $produto, $precoUnitario) {
-        $this->codigo = $codigo;
-        $this->produto = $produto;
-        $this->precoUnitario = $precoUnitario;
-    }
-
-    public function getCodigo() { return $this->codigo; }
-    public function getProduto() { return $this->produto; }
-    public function getPrecoUnitario() { return $this->precoUnitario; }
-}
-?>
-```
-
-**`controller/ProdutoController.php`:**
-```php
-<?php
-require_once "model/Produto.php";
-use \model\Produto;
-
-class ProdutoController {
-    public function listarProdutos() {
-        $produtos = [
-            new Produto(1, "Produto A", 10.00),
-            new Produto(2, "Produto B", 15.50),
-            new Produto(3, "Produto C", 20.00),
-            new Produto(4, "Produto D", 40.00)
-        ];
-
-        include "view/listadeprodutos.php";
-    }
-}
-?>
-```
-
-**`view/listadeprodutos.php`:**
-```php
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Produtos</title>
-</head>
-<body>
-    <h1>Lista de Produtos</h1>
-
-    <table border="1" style="width: 50%;">
-        <thead>
-            <tr style="background-color: black; color: white;">
-                <th>Código</th>
-                <th>Produto</th>
-                <th>Preço Unitário</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($produtos as $produto): ?>
-            <tr>
-                <td><?php echo $produto->getCodigo(); ?></td>
-                <td><?php echo $produto->getProduto(); ?></td>
-                <td><?php echo $produto->getPrecoUnitario(); ?></td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-</body>
-</html>
-```
+    [Usuario] ---> [index.php] ---> [ProdutoController] ---> [Produto (Model)] ---> [MySQL]
+                                                                                          |
+    [Usuario] <--- [listadeprodutos.php (View)] <--- [ProdutoController] <--- ($produtos) -
 
 ---
 
-## 7. Diagrama de Sequência — Aula 11/11/2026
+## 24. Conectando PHP ao Banco de Dados (PDO + MVC)
 
-> **Nota para o GitHub:** Certifique-se de que o arquivo `DiagramaDeSequencia.png` esteja na mesma pasta raiz deste `README.md`.
-
-![Diagrama de Sequência](DiagramaDeSequencia.png)
-
-### Fluxo MVC representado em Mermaid (Visualização automática no GitHub):
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Index as index.php
-    participant Controller as ProdutoController
-    participant Model as Produto (Model)
-    participant DB as Banco de Dados (MySQL)
-    participant View as listadeprodutos.php (View)
-
-    Usuario->>Index: Acessa a página
-    Index->>Controller: listarProdutos()
-    Controller->>Model: buscarTodosProdutos()
-    Model->>DB: SELECT * FROM Produtotb
-    DB-->>Model: Retorna registros
-    Model-->>Controller: Array associativo ($produtos)
-    Controller->>View: include view com $produtos
-    View-->>Usuario: Renderiza tabela HTML
-```
-
----
-
-## 8. Conectando PHP ao Banco de Dados (PDO + MVC) — Aula 13/11/2026
+- **`PDO` (*PHP Data Objects*):** Classe nativa do PHP responsável pela conexão segura com bancos de dados.
+- **`Statement`:** Objeto que armazena a instrução SQL executada e permite extrair os registros com `fetchAll(PDO::FETCH_ASSOC)`.
 
 ### 1. Script SQL (`Produtodb`)
-```sql
-CREATE DATABASE Produtodb; 
-USE Produtodb;
 
-CREATE TABLE Produtotb (
-    codigo INT PRIMARY KEY AUTO_INCREMENT,
-    produto VARCHAR(30),
-    preco_unitario FLOAT
-);
+    CREATE DATABASE Produtodb; 
+    USE Produtodb;
 
-INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Arroz', 5);
-INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Feijão', 7);
-INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Óleo', 8);
-INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Macarrão', 4);
+    CREATE TABLE Produtotb (
+        codigo INT PRIMARY KEY AUTO_INCREMENT,
+        produto VARCHAR(30),
+        preco_unitario FLOAT
+    );
 
-SELECT * FROM Produtotb;
-```
+    INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Arroz', 5);
+    INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Feijão', 7);
+    INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Óleo', 8);
+    INSERT INTO Produtotb (produto, preco_unitario) VALUES ('Macarrão', 4);
 
 ### 2. Camada Model (`model/Produto.php`)
-* **`PDO` (*PHP Data Objects*):** Classe nativa do PHP responsável pela conexão segura com bancos de dados.
-* **`Statement`:** Objeto que armazena a instrução SQL executada e permite extrair os registros com `fetchAll(PDO::FETCH_ASSOC)`.
 
-```php
-<?php
-namespace model;
+    <?php
+    namespace model;
 
-use \PDO;
+    use \PDO;
 
-class Produto {
-    private $codigo;
-    private $produto;
-    private $precoUnitario;
+    class Produto {
+        private $codigo;
+        private $produto;
+        private $precoUnitario;
 
-    public function __construct($codigo, $produto, $precoUnitario) {
-        $this->codigo = $codigo;
-        $this->produto = $produto;
-        $this->precoUnitario = $precoUnitario;
+        public function __construct($codigo, $produto, $precoUnitario) {
+            $this->codigo = $codigo;
+            $this->produto = $produto;
+            $this->precoUnitario = $precoUnitario;
+        }
+
+        public function getCodigo() { return $this->codigo; }
+        public function getProduto() { return $this->produto; }
+        public function getPrecoUnitario() { return $this->precoUnitario; }
+
+        public function buscarTodosProdutos() {
+            // Conexão com o Banco de Dados MySQL
+            $pdo = new PDO('mysql:host=localhost;dbname=produtodb', 'root', 'uninove');
+
+            // Executa a consulta e retorna um array associativo para o Controller
+            $statement = $pdo->query('SELECT * FROM Produtotb');
+            return $statement->fetchAll(PDO::FETCH_ASSOC);
+        }
     }
+    ?>
 
-    public function getCodigo() { return $this->codigo; }
-    public function getProduto() { return $this->produto; }
-    public function getPrecoUnitario() { return $this->precoUnitario; }
+### 3. Camada View (`view/listadeprodutos.php`)
 
-    public function buscarTodosProdutos() {
-        // Conexão com o Banco de Dados MySQL
-        $pdo = new PDO('mysql:host=localhost;dbname=produtodb', 'root', 'uninove');
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lista de Produtos</title>
+    </head>
+    <body>
+        <h1>Lista de Produtos</h1>
 
-        // Executa a consulta e retorna um array associativo para o Controller
-        $statement = $pdo->query('SELECT * FROM Produtotb');
-        return $statement->fetchAll(PDO::FETCH_ASSOC);
-    }
-}
-?>
-```
+        <a href="index.php?acao=paginacadastrar"><button>Cadastrar Produto</button></a><br><br>
 
-### 3. Camada Controller (`controller/ProdutoController.php`) e Entrada (`index.php`)
-
-**`controller/ProdutoController.php`:**
-```php
-<?php
-require_once "model/Produto.php";
-
-use \model\Produto;
-
-class ProdutoController {
-    public function listarProdutos() {
-        $produto = new Produto(null, null, null);
-        $produtos = $produto->buscarTodosProdutos();
-
-        include "view/listadeprodutos.php";
-    }
-}
-?>
-```
-
-**`index.php`:**
-```php
-<?php 
-require_once "controller/ProdutoController.php";
-
-$controller = new ProdutoController();
-$controller->listarProdutos();
-?>
-```
-
-### 4. Camada View (`view/listadeprodutos.php`)
-```php
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Produtos</title>
-</head>
-<body>
-    <h1>Lista de Produtos</h1>
-
-    <a href="index.php?acao=paginacadastrar"><button>Cadastrar Produto</button></a><br><br>
-
-    <table border="1" style="width: 50%;">
-        <thead>
-            <tr style="background-color: black; color: white;">
-                <th>Código</th>
-                <th>Produto</th>
-                <th>Preço Unitário</th>
-                <th colspan="2">Ação</th> <!-- Mescla 2 colunas sob o título "Ação" -->
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($produtos as $produto): ?>
-            <tr>
-                <td><?php echo $produto['codigo']; ?></td>
-                <td><?php echo $produto['produto']; ?></td>
-                <td><?php echo "R$ " . number_format($produto['preco_unitario'], 2, ',', '.'); ?></td>
-                <td><a href="#">ALTERAR</a></td>
-                <td><a href="#">EXCLUIR</a></td>
-            </tr> 
-            <?php endforeach; ?> 
-        </tbody>
-    </table>
-</body>
-</html>
-```
+        <table border="1" style="width: 50%;">
+            <thead>
+                <tr style="background-color: black; color: white;">
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Preço Unitário</th>
+                    <th colspan="2">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($produtos as $produto): ?>
+                <tr>
+                    <td><?php echo $produto['codigo']; ?></td>
+                    <td><?php echo $produto['produto']; ?></td>
+                    <td><?php echo "R$ " . number_format($produto['preco_unitario'], 2, ',', '.'); ?></td>
+                    <td><a href="#">ALTERAR</a></td>
+                    <td><a href="#">EXCLUIR</a></td>
+                </tr> 
+                <?php endforeach; ?> 
+            </tbody>
+        </table>
+    </body>
+    </html>
 
 ---
 
-## 9. Rotas MVC, Formulários e Métodos `GET` vs. `POST` — Aula 27/11/2026
+## 25. Rotas MVC, Formulários e Métodos GET vs. POST
 
-### Diferença entre `GET` e `POST`
-* **`GET` (Padrão do `<form>`):** Envia os dados pela própria barra de endereço (URL) no formato `chave=valor` (ex.: `index.php?acao=paginacadastrar`). Ideal para navegar entre páginas ou fazer buscas, mas **expõe** os dados na URL.
-* **`POST`:** Envia os dados no corpo da requisição HTTP, sem exibi-los na barra de endereço. Obrigatório em formulários de cadastro, login e senhas.
-* **`<input type="hidden">`:** Campo oculto que não aparece visualmente para o usuário, mas envia um parâmetro de controle junto com o formulário (ex.: `name="acao" value="cadastrar"`).
-
-### Estrutura Atualizada do Projeto
-```text
-projeto/
-├── index.php
-├── controller/
-│   └── ProdutoController.php
-├── model/
-│   └── Produto.php
-└── view/
-    ├── listadeprodutos.php
-    └── cadastroproduto.php
-```
+- **`GET` (Padrão do `<form>`):** Envia os dados pela barra de endereço (URL) no formato `chave=valor` (ex.: `index.php?acao=paginacadastrar`). Ideal para navegação e buscas, mas **expõe** os dados na URL.
+- **`POST`:** Envia os dados no corpo da requisição HTTP, sem exibi-los na URL. Obrigatório em formulários de cadastro, login e senhas.
+- **`<input type="hidden">`:** Campo oculto que envia um parâmetro de controle junto com o formulário (`name="acao" value="cadastrar"`).
+- **`__DIR__`:** Constante mágica que retorna o caminho absoluto da pasta atual do arquivo (`/../` volta um nível de diretório).
 
 ### 1. Roteamento no `index.php`
-> O `index.php` funciona como **Rota** da aplicação: ele verifica o que chegou na requisição (`$_GET` ou `$_POST`) e direciona qual método o `Controller` deve executar.
-> * `isset($_GET['acao'])`: Verifica se existe a chave `acao` na URL.
-> * `=== 'paginacadastrar'`: Comparação estrita (verifica valor e tipo idênticos).
 
-```php
-<?php 
-require_once "controller/ProdutoController.php";
+    <?php 
+    require_once "controller/ProdutoController.php";
 
-$controller = new ProdutoController();
+    $controller = new ProdutoController();
 
-if (isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar') {$controller->mostrarPaginaCadastro();
-} else if (isset($_POST['acao']) && $_POST['acao'] === 'cadastrar') {$controller->cadastrar();
-} else {
-    $controller->listarProdutos();
-}
-?>
-```
+    if (isset($_GET['acao']) && $_GET['acao'] === 'paginacadastrar') {
+        $controller->mostrarPaginaCadastro();
+    } else if (isset($_POST['acao']) && $_POST['acao'] === 'cadastrar') {
+        $controller->cadastrar();
+    } else {
+        $controller->listarProdutos();
+    }
+    ?>
 
 ### 2. Camada Controller (`controller/ProdutoController.php`)
-> * **`__DIR__`:** Constante mágica do PHP que retorna o caminho absoluto da pasta atual onde o arquivo está salvo.
-> * **`/../`:** Volta um nível de diretório (sai de `controller/` para acessar `view/`).
 
-```php
-<?php
-require_once "model/Produto.php";
+    <?php
+    require_once "model/Produto.php";
 
-use \model\Produto;
+    use \model\Produto;
 
-class ProdutoController {
+    class ProdutoController {
 
-    public function listarProdutos() {
-        $produto = new Produto(null, null, null);
-        $produtos =$produto->buscarTodosProdutos();
+        public function listarProdutos() {
+            $produto = new Produto(null, null, null);
+            $produtos = $produto->buscarTodosProdutos();
 
-        include "view/listadeprodutos.php";
+            include "view/listadeprodutos.php";
+        }
+
+        public function mostrarPaginaCadastro() {
+            include __DIR__ . "/../view/cadastroproduto.php";
+        }
+
+        public function cadastrar() {
+            $codigo = $_POST['txtcodigo'] ?? null;
+            $nome = $_POST['txtproduto'] ?? '';
+            $preco = $_POST['txtprecounitario'] ?? 0;
+
+            // Lógica de inserção no Model e redirecionamento
+        }
     }
+    ?>
 
-    public function mostrarPaginaCadastro() {
-        include __DIR__ . "/../view/cadastroproduto.php";
-    }
+### 3. Camada View (`view/cadastroproduto.php` com `method="post"`)
 
-    public function cadastrar() {
-        // Captura os dados enviados via POST pelo formulário e envia para o Model
-        $codigo =$_POST['txtcodigo'] ?? null;
-        $nome =$_POST['txtproduto'] ?? '';
-        $preco =$_POST['txtprecounitario'] ?? 0;
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cadastro de Produto</title>
+    </head>
+    <body>
+        <h1>Cadastro de Produto</h1>
 
-        // Lógica de inserção no Model e redirecionamento para a listagem
-    }
-}
-?>
-```
-
-### 3. Camada View (`view/cadastroproduto.php`)
-
-**Versão inicial (usando `GET` por padrão — expõe os dados na URL):**
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Produto</title>
-</head>
-<body>
-    <h1>Cadastro de Produto</h1>
-
-    <form action="index.php">
-        Código: <input type="text" name="txtcodigo"><br><br>
-        Produto: <input type="text" name="txtproduto"><br><br>
-        Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
-        <input type="hidden" name="acao" value="cadastrar">
-        <input type="submit" value="Cadastrar Produto">
-    </form>
-</body>
-</html>
-```
-
-**Versão segura com `method="post"` (oculta os dados da URL):**
-```html
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Produto</title>
-</head>
-<body>
-    <h1>Cadastro de Produto</h1>
-
-    <form action="index.php" method="post">
-        Código: <input type="text" name="txtcodigo"><br><br>
-        Produto: <input type="text" name="txtproduto"><br><br>
-        Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
-        <input type="hidden" name="acao" value="cadastrar">
-        <input type="submit" value="Cadastrar Produto">
-    </form>
-</body>
-</html>
-```
+        <form action="index.php" method="post">
+            Código: <input type="text" name="txtcodigo"><br><br>
+            Produto: <input type="text" name="txtproduto"><br><br>
+            Preço Unitário: <input type="text" name="txtprecounitario"><br><br>
+            <input type="hidden" name="acao" value="cadastrar">
+            <input type="submit" value="Cadastrar Produto">
+        </form>
+    </body>
+    </html>
 
 ---
 
-## 10. Guia de Referência Rápida: Comandos Essenciais e Recursos da Linguagem PHP
+## 26. Boas Práticas Modernas e Design Patterns
 
-Esta seção reúne funções nativas, recursos de entrada/saída no terminal e conceitos indispensáveis para o dia a dia com PHP.
-
-### Entrada e Saída no Terminal (CLI)
-Quando executamos scripts PHP diretamente pelo terminal (`php arquivo.php`), utilizamos fluxos padrão de entrada/saída:
-
-* **`STDIN` + `fgets()`:** Lê uma linha digitada pelo usuário no terminal (inclui a quebra de linha `\n`, por isso costuma-se usar `trim()` para limpar espaços extras).
-* **`readline()`:** Lê uma linha do terminal de forma mais limpa e já permite exibir uma mensagem de prompt diretamente na função (não precisa de `echo` antes).
-* **`STDOUT` / `echo` / `print`:** Exibem informações na saída padrão (tela/terminal).
-* **`PHP_EOL`:** Constante que insere a quebra de linha correta de acordo com o sistema operacional (`\n` no Linux/Mac, `\r\n` no Windows).
-
-```php
-<?php
-// 1. Usando fgets(STDIN) com trim() para remover o "Enter" (\n)
-echo "Digite seu nome: ";
-$nome = trim(fgets(STDIN));
-
-// 2. Usando readline() (mais direto, já exibe a pergunta)
-$idade = (int) readline("Digite sua idade: ");
-
-echo "Olá, $nome! Você tem $idade anos." . PHP_EOL;
-?>
-```
-
-### Funções de Inspeção e Debug (Muito usadas para testar variáveis)
-* **`var_dump($var)`:** Exibe o tipo de dado, o tamanho e o valor completo da variável ou array.
-* **`print_r($var)`:** Exibe o conteúdo de arrays e objetos de forma mais legível para humanos.
-* **`isset($var)`:** Verifica se a variável existe e **não** é `null`.
-* **`empty($var)`:** Verifica se a variável está vazia (`""`, `0`, `null`, `false` ou `[]`).
-* **`die()` ou `exit()`:** Interrompe imediatamente a execução do script.
-
-```php
-<?php
-$dados = ["curso" => "ADS", "semestre" => 2];
-
-var_dump($dados); // Mostra tipos (string, int) e tamanhos
-print_r($dados);  // Mostra apenas chaves e valores
-
-if (isset($dados["curso"]) && !empty($dados["curso"])) {
-    echo "Curso válido: " . $dados["curso"] . PHP_EOL;
-}
-?>
-```
-
-### Manipulação de Strings (Textos)
-| Função | O que faz | Exemplo | Resultado |
-| :--- | :--- | :--- | :--- |
-| `strlen($str)` | Conta o número de bytes/caracteres | `strlen("PHP")` | `3` |
-| `trim($str)` | Remove espaços no início e no fim | `trim("  oi  ")` | `"oi"` |
-| `strtoupper($str)` | Converte para MAIÚSCULAS | `strtoupper("ads")` | `"ADS"` |
-| `strtolower($str)` | Converte para minúsculas | `strtolower("PHP")` | `"php"` |
-| `str_replace($a, $b, $str)` | Substitui trechos de texto | `str_replace("a", "@", "casa")` | `"c@s@"` |
-| `explode($sep, $str)` | Quebra uma string em um Array | `explode(",", "a,b,c")` | `["a", "b", "c"]` |
-| `implode($sep, $arr)` | Junta um Array em uma string | `implode("-", ["a", "b"])` | `"a-b"` |
-
-### Manipulação de Arrays (Listas)
-| Função | O que faz | Exemplo |
-| :--- | :--- | :--- |
-| `count($arr)` | Retorna a quantidade de itens do array | `count([10, 20, 30])` → `3` |
-| `array_push($arr, $val)` | Adiciona um item no final do array | `array_push($lista, "Uva")` |
-| `array_pop($arr)` | Remove e retorna o último item | `array_pop($lista)` |
-| `in_array($val, $arr)` | Verifica se um valor existe no array | `in_array("Arroz", $produtos)` |
-| `array_key_exists($k, $arr)` | Verifica se uma chave existe no array | `array_key_exists("nome", $user)` |
-| `sort($arr)` / `rsort($arr)` | Ordena valores (crescente / decrescente) | `sort($numeros)` |
-
-### Superglobais Web (Formulários, URLs e Sessões)
-Quando o PHP roda no navegador (Apache/XAMPP), ele disponibiliza arrays globais automáticos para capturar dados do usuário:
-* **`$_GET`:** Captura parâmetros enviados pela URL (ex.: `index.php?acao=listar` → `$_GET['acao']`).
-* **`$_POST`:** Captura dados enviados de forma oculta por formulários HTML (`method="POST"`).
-* **`$_SESSION`:** Armazena dados do usuário entre várias páginas (ex.: login/carrinho de compras, exige `session_start()` no topo).
-
-### Boas Práticas Modernas no PHP
-1. **Comparação Estrita (`===`):** Prefira `===` (compara valor **e** tipo) em vez de `==` (compara apenas valor, onde `"0" == false` é verdadeiro).
+### Boas Práticas no PHP
+1. **Comparação Estrita (`===`):** Prefira `===` (compara valor **e** tipo) em vez de `==` (onde `"0" == false` resulta em verdadeiro).
 2. **Prepared Statements no PDO:** Ao inserir ou buscar dados enviados pelo usuário no banco, use `prepare()` e `execute()` para evitar ataques de **SQL Injection**:
-   ```php
-   $stmt =$pdo->prepare("SELECT * FROM Produtotb WHERE codigo = :cod");
-   $stmt->execute([':cod' =>$id]);
-   $produto =$stmt->fetch(PDO::FETCH_ASSOC);
-   ```
+
+    <?php
+    $stmt = $pdo->prepare("SELECT * FROM Produtotb WHERE codigo = :cod");
+    $stmt->execute([':cod' => $id]);
+    $produto = $stmt->fetch(PDO::FETCH_ASSOC);
+    ?>
+
 3. **Operador Null Coalescing (`??`):** Define um valor padrão caso uma variável ou chave de array não exista:
-   ```php
-   $acao =$_GET['acao'] ?? 'listar'; // Se não vier 'acao' na URL, assume 'listar'
-   ```
 
----
+    <?php
+    $acao = $_GET['acao'] ?? 'listar'; // Se não existir 'acao' na URL, assume 'listar'
+    ?>
 
-## 11. Design Patterns (Padrões de Projeto)
-
-> 📚 **Estudo Recomendado:** Padrões de Projeto (*Gang of Four* — GoF) aplicados à Orientação a Objetos.  
-> 🔗 [Design Patterns: Introdução aos Padrões de Projeto — Alura](https://www.alura.com.br/artigos/design-patterns-introducao-padroes-projeto?srsltid=AU7gw4VD1Ery-D8wzwKZXlQWfwJ2qdacfoT_Dl4-J0jzgbf32MIhl0J9)
+### Design Patterns (Padrões de Projeto)
+Soluções reutilizáveis e consagradas para problemas recorrentes na engenharia de software orientada a objetos:
+- **MVC (*Model-View-Controller*):** Separa a aplicação em camadas de dados (Model), interface (View) e controle de fluxo (Controller).
+- **Singleton:** Garante que uma classe tenha **apenas uma única instância** em toda a execução da aplicação (muito usado para conexões únicas com o banco de dados `PDO`, evitando abrir múltiplas conexões desnecessárias).
+- **DAO (*Data Access Object*):** Isola toda a lógica de acesso a dados (queries SQL e PDO) em classes dedicadas exclusivamente à persistência, mantendo os Models limpos apenas com regras de negócio e atributos.
+- **Factory (*Factory Method*):** Centraliza e encapsula a criação de objetos complexos sem expor a lógica de instanciação (`new`) diretamente para o restante do código.
